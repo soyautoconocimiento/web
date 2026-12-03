@@ -14,6 +14,10 @@ Sitio de una sola página para acompañamientos de Terapia Floral Evolutiva, Tar
 - `tienda/lineas.json` — las 3 líneas de TuconTu: Perséfone, Afrodita, Héstia.
 - `blog.js` y `blog/entradas.json` — el blog, en modo lectura. Sin entradas, el botón Blog no se muestra.
 
+## La imagen al compartir (iMessage, WhatsApp…)
+
+`assets/og/soyautoconocimiento-2026-12.jpg`, 1200×630, la que nombra `og:image` en `index.html`. Se hace desde `assets/og/og.html`, una página con las fuentes y fotos del sitio: se abre a 1200×630 y se fotografía. Si cambia, va con nombre nuevo: las apps guardan la imagen vieja por su dirección. La etiqueta apunta al dominio de producción, así que la imagen nueva se ve al compartir cuando llega a `main`.
+
 ## Previsualizar en local
 
 No requiere instalación. Cualquier servidor estático sirve:
