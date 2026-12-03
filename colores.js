@@ -43,7 +43,7 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
   // cada tarjeta y lo que trae adentro; abre: lo que hace tocar un ítem
   T = [
     // Terapia Floral vive en el Inicio: aquí no se repite
-    { id: 'acompanamientos', n: 'Consulta', l: 'Constelaciones, Tarot y Carta Astral', f: 'assets/tarjeta-consultas.jpg',
+    { id: 'acompanamientos', n: 'Encuentros', n2: 'con sentido', l: 'Constelaciones, Tarot y Carta Astral', f: 'assets/tarjeta-consultas.jpg',
       items: S.services.filter(s => s.id !== S.hero).map(s => ({ id: s.id, n: s.title, l: s.format + ' · ' + s.duration, f: foto(s), abre: s })) },
     { id: 'cursos', n: 'Cursos', l: 'Astrología y Tarot', f: 'assets/tarjeta-cursos.jpg',
       items: S.courses.map(s => ({ id: s.id, n: s.title, l: s.format + ' · ' + s.requirement, f: foto(s), abre: s })) },
@@ -51,10 +51,10 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
       items: lineas.map(x => ({ id: x.id, n: x.nombre, l: x.largo + ' cm · ' + x.linea, f: x.fotos[0],
         abre: { id: 'tucontu-' + x.id, title: 'TuconTu ' + x.nombre, heroTitle: x.nombre, description: x.arquetipo + '\n' + x.valores.join(' · '),
           format: x.largo + ' cm', duration: x.linea, image: x.fotos[0], fotos: x.fotos.slice(1), foto: true, urlAgenda: null } })) },
-    { id: 'gift', n: 'Regalo', l: 'Regala un tiempo para conocerse', f: 'assets/gift/gift-card.jpg',
+    { id: 'gift', n: 'Regala', l: 'Regala un tiempo para conocerse', f: 'assets/gift/gift-card.jpg',
       items: ['tarot', 'carta-astral', 'constelaciones'].map(id => [id, `assets/gift/gift-${id}.jpg`])
         .map(([id, f]) => ({ id: 'gift-' + id, n: svc(id).title, l: svc(id).format + ' · ' + svc(id).duration, f,
-          abre: { ...svc(id), description: svc(id).regalo || svc(id).description, heroTitle: 'Regalo · ' + svc(id).title, image: f, foto: true, urlAgenda: null } })) }
+          abre: { ...svc(id), description: svc(id).regalo || svc(id).description, heroTitle: 'Regala · ' + svc(id).title, image: f, foto: true, urlAgenda: null } })) }
   ];
   // la bienvenida: una imagen quieta, sin marco ni sombra, que se funde
   // con la página; no es tarjeta ni botón, nada en ella invita a tocar
@@ -63,12 +63,18 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
     if (t.items.length > 1 && ls.length === 1 && ls[0]) { t.d = ls[0]; t.items.forEach(x => x.l = ''); } });
   root.innerHTML = `<div class="cda-esc"><header class="cda-p cda-dest"><div class="cda-slide">
     <i class="cda-fondo"><img src="${b.foto}"${b.foto_chica ? ` srcset="${b.foto_chica} 900w, ${b.foto} 1600w" sizes="(max-width: 600px) 100vw, 1200px"` : ''} alt=""></i>
-    <small>${b.antetitulo}</small><h2>${b.titulo}</h2><p>${b.bajada}</p>${b.pregunta ? `<p>${b.pregunta}</p>` : ''}</div></header>
+    <small>${b.antetitulo}</small><h2>${b.titulo}</h2>${b.pregunta ? `<p class="cda-turnos"><span>${b.bajada}</span><span>${b.pregunta}</span></p>` : `<p>${b.bajada}</p>`}</div></header>
   ${rama('Autoconocimiento', 31)}${rama('La Tienda', 70)}
   <button class="cda-p cda-historia" data-historia="1"><img src="assets/rama.svg" alt="">Historia</button>
-  ${T.map(t => `<button class="cda-p cda-card" data-id="${t.id}" style="--f:url('${t.f}')"><img src="${t.f}" alt=""><b>${t.n}</b>${t.d ? `<small class="cda-dato">${t.d}</small>` : ''}</button>
+  ${T.map(t => `<button class="cda-p cda-card" data-id="${t.id}" style="--f:url('${t.f}')"><img src="${t.f}" alt=""><b>${t.n}${t.n2 ? `<em class="cda-n2"> ${t.n2}</em>` : ''}</b>${t.d ? `<small class="cda-dato">${t.d}</small>` : ''}</button>
     <div class="cda-p cda-escena" data-escena="${t.id}">${t.items.map(x => `
       <button class="cda-item" data-item="${x.id}"><img src="${x.f}" alt=""><span class="cda-sello"><b>${x.n}</b>${x.l ? `<span>${x.l}</span>` : ''}</span></button>`).join('')}</div>`).join('')}</div>`;
+  // las dos frases de la bienvenida se turnan en el mismo lugar, con calma: así la bienvenida guarda alto para una
+  // sola, también con el zoom de Safari. Ambas quedan para lectores de pantalla; se detiene mientras el puntero está encima
+  const turnos = root.querySelector('.cda-turnos');
+  if (turnos) { let k = 0, quieto = false; turnos.addEventListener('pointerenter', () => quieto = true); turnos.addEventListener('pointerleave', () => quieto = false);
+    turnos.children[0].classList.add('on');
+    setInterval(() => { if (quieto || document.hidden || foco) return; turnos.children[k].classList.remove('on'); k = 1 - k; turnos.children[k].classList.add('on'); }, 7000); }
   // ?abre=cursos&item=curso-tarot-2026 llega con esa tarjeta abierta (un QR, un enlace)
   const q = new URLSearchParams(location.search);
   coloca(T.some(t => t.id === q.get('abre')) ? q.get('abre') : null, q.get('item'));
@@ -97,7 +103,7 @@ function coloca(f, item) {
   root.querySelectorAll('.cda-card').forEach(c => { const i = c.dataset.id;
     const r = !f ? reposo[i] : i === f ? [0, 0, 100, 9] : [83, otros.indexOf(i) * 33.8, 32.4, 17];
     c.classList.toggle('titulo', i === f); c.classList.toggle('chica', !!f && i !== f);
-    c.setAttribute('aria-label', i === f ? 'Volver a Colores del Alma' : T.find(t => t.id === i).n);
+    c.setAttribute('aria-label', i === f ? 'Volver a Colores del Alma' : (t => t.n + (t.n2 ? ' ' + t.n2 : ''))(T.find(t => t.id === i)));
     Object.assign(c.style, { top: r[0] + '%', left: r[1] + '%', width: r[2] + '%', height: r[3] + '%' }); });
   root.querySelectorAll('.cda-escena').forEach(e => { e.classList.toggle('on', e.dataset.escena === f); e.inert = e.dataset.escena !== f; });
   root.querySelector('.cda-dest').inert = !!f;
