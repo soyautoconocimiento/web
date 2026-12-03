@@ -43,7 +43,7 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
   // cada tarjeta y lo que trae adentro; abre: lo que hace tocar un ítem
   T = [
     // Terapia Floral vive en el Inicio: aquí no se repite
-    { id: 'acompanamientos', n: 'Consultas', l: 'Constelaciones, tarot y carta astral', f: 'assets/tarjeta-consultas.jpg',
+    { id: 'acompanamientos', n: 'Consulta', l: 'Constelaciones, tarot y carta astral', f: 'assets/tarjeta-consultas.jpg',
       items: S.services.filter(s => s.id !== S.hero).map(s => ({ id: s.id, n: s.title, l: s.format + ' · ' + s.duration, f: foto(s), abre: s })) },
     { id: 'cursos', n: 'Cursos', l: 'Astrología y Tarot', f: 'assets/tarjeta-cursos.jpg',
       items: S.courses.map(s => ({ id: s.id, n: s.title, l: s.format, f: foto(s), abre: s })) },
