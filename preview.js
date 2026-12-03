@@ -372,7 +372,7 @@
       goToSection(sectionIndex);
     });
   });
-  document.querySelector('.soy-open').addEventListener('click', () => aboutOpen.click());
+  document.querySelector('.soy-open')?.addEventListener('click', () => aboutOpen.click());
   aboutOpen.addEventListener('click', () => {
     closeMenu();
     aboutTrigger = aboutOpen;
@@ -550,6 +550,9 @@
       dialogDescription.append(element);
     });
     dialogFormat.textContent = offer.format;
+    // los detalles van en la tarjeta, afuera; el modal guarda su espacio. Solo la terapia del inicio,
+    // que no tiene tarjeta, los muestra aquí
+    dialogFormat.parentElement.hidden = offer.id !== SITE_DATA.hero;
     const isCourse = offer.type === 'course';
     const detail = isCourse ? offer.requirement : offer.duration;
     dialogDetail.textContent = isCourse ? `Requisito · ${detail}` : detail;

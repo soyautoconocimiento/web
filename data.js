@@ -20,7 +20,7 @@ const SITE_DATA = {
       hero: true,
       title: "Terapia Floral Evolutiva",
       heroTitle: "Terapia Floral Evolutiva",
-      description: "Un acompañamiento terapéutico con Flores de Bach que une observación consciente y autoindagación en un viaje de autoconocimiento.\n\n\u201cEl bienestar nace de conocernos profundamente y vivir en coherencia con nuestra verdadera naturaleza.\u201d",
+      description: "Te acompaño en un camino de autoconocimiento y trabajo personal, donde las Flores de Bach son el apoyo para cultivar tu bienestar y una vida más plena.\n\n\u201cEl bienestar nace de conocernos profundamente y vivir en coherencia con nuestra verdadera naturaleza.\u201d",
       format: "Online · Zoom",
       duration: "1 hora",
       image: "assets/hero-terapia-floral-warm.webp",
@@ -28,9 +28,10 @@ const SITE_DATA = {
     },
     {
       id: "constelaciones",
+      regalo: "Regala una Constelación Familiar: una hora, en un espacio íntimo, para mirar la propia historia familiar con otros ojos.",
       type: "service",
-      title: "Constelaciones Familiares",
-      description: "En un espacio íntimo e individual, exploramos juntos las dinámicas familiares inconscientes que hoy pueden estar limitando tu crecimiento y desarrollo.",
+      title: "Constelación Familiar",
+      description: "En un espacio íntimo e individual, miramos juntos lo que tu historia familiar mueve en ti sin que lo veas, y que hoy puede estar frenando tu crecimiento.",
       format: "Online · Zoom",
       duration: "1 hora",
       image: "assets/constelaciones.webp",
@@ -38,9 +39,10 @@ const SITE_DATA = {
     },
     {
       id: "tarot",
+      regalo: "Regala una Lectura de Tarot: una hora para mirarse por dentro, con las cartas como espejo.",
       type: "service",
       title: "Lectura de Tarot",
-      description: "Un mapa simbólico de la psique que, mediante imágenes arquetípicas, te invita a explorar tu mundo interior para conocerte y vivir con mayor conciencia, autenticidad y coherencia.",
+      description: "Las cartas son imágenes que hablan de ti. Te acompaño a leerlas para mirarte por dentro y vivir con más conciencia y coherencia.",
       format: "Online · Zoom",
       duration: "1 hora",
       image: "assets/curso_tarot-marcela-20261009.webp",
@@ -48,9 +50,10 @@ const SITE_DATA = {
     },
     {
       id: "carta-astral",
+      regalo: "Regala una Carta Astral: una hora para leer su mapa natal y reconocer sus fortalezas.",
       type: "service",
       title: "Carta Astral",
-      description: "Exploramos juntos tu mapa natal, a través de su lenguaje simbólico, para reconocer potencialidades, desafíos y rutas personales evolutivas. Luego de la primera sesión, si lo decides, podemos hacer un viaje de profundización y acompañarnos con Flores de Bach, que fortalecerán tu proceso de autoconocimiento.",
+      description: "Leemos juntos tu carta natal, en su lenguaje de símbolos, para reconocer tus fortalezas y tus desafíos. Si lo decides, después podemos profundizar con Flores de Bach.",
       format: "Online · Zoom",
       duration: "1 hora",
       image: "assets/carta_astral.webp",
@@ -70,21 +73,21 @@ const SITE_DATA = {
       id: "curso-astrologia",
       type: "course",
       title: "Astrología",
-      description: "Descubre el lenguaje de los astros y explora tu mapa astral como un camino de aprendizaje y autoconocimiento.",
+      description: "Aprende el lenguaje de los astros y lee tu propia carta, para conocerte un poco más.",
       format: "Online · Zoom",
-      requirement: "Entrevista previa a la inscripción",
+      requirement: "Entrevista previa",
       image: "assets/curso_astrologia.webp",
-      urlAgenda: "https://calendar.app.google/bakqzB6p1NStA3Hy6"
+      urlAgenda: null
     },
     {
       id: "curso-tarot-2026",
       type: "course",
       title: "Tarot 2026",
-      description: "Explora las cartas como un camino de aprendizaje, intuición y autoconocimiento, que abre nuevas miradas sobre tus procesos y la vida.\nArcanos Mayores y Menores · Tiradas · Relación con tu carta astral.",
+      description: "Aprende a leer las cartas con tu intuición, y a mirar tus procesos y tu vida con otros ojos.\nArcanos Mayores y Menores · Tiradas · Relación con tu carta astral.",
       format: "Online · Zoom",
-      requirement: "Entrevista previa a la inscripción",
+      requirement: "Entrevista previa",
       image: "assets/curso_tarot.webp",
-      urlAgenda: "https://calendar.app.google/bakqzB6p1NStA3Hy6"
+      urlAgenda: null
     }
   ],
 

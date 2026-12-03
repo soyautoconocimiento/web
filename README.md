@@ -1,6 +1,6 @@
 # SoyAutoconocimiento
 
-Sitio de una sola página para acompañamientos de Terapia Floral Evolutiva, Tarot, Constelaciones Familiares, Astrología y (próximamente) Colores del Alma. HTML/CSS/JS sin build step ni dependencias.
+Sitio de una sola página para acompañamientos de Terapia Floral Evolutiva, Tarot, Constelación Familiar, Astrología y (próximamente) Colores del Alma. HTML/CSS/JS sin build step ni dependencias.
 
 ## Estructura
 

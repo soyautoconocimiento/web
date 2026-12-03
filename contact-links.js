@@ -15,5 +15,11 @@
     return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   }
 
+  // the one place the number lives: any <a data-wa="message"> in a page takes its link from here
+  if (typeof document === 'object') {
+    const fill = () => document.querySelectorAll('a[data-wa]').forEach(a => { a.href = whatsAppHref(a.dataset.wa); });
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fill) : fill();
+  }
+
   return { serviceWhatsAppHref, whatsAppHref };
 });

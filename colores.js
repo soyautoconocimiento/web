@@ -43,29 +43,32 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
   // cada tarjeta y lo que trae adentro; abre: lo que hace tocar un ítem
   T = [
     // Terapia Floral vive en el Inicio: aquí no se repite
-    { id: 'acompanamientos', n: 'Consulta', l: 'Constelaciones, tarot y carta astral', f: 'assets/tarjeta-consultas.jpg',
+    { id: 'acompanamientos', n: 'Consulta', l: 'Constelaciones, Tarot y Carta Astral', f: 'assets/tarjeta-consultas.jpg',
       items: S.services.filter(s => s.id !== S.hero).map(s => ({ id: s.id, n: s.title, l: s.format + ' · ' + s.duration, f: foto(s), abre: s })) },
     { id: 'cursos', n: 'Cursos', l: 'Astrología y Tarot', f: 'assets/tarjeta-cursos.jpg',
-      items: S.courses.map(s => ({ id: s.id, n: s.title, l: s.format, f: foto(s), abre: s })) },
+      items: S.courses.map(s => ({ id: s.id, n: s.title, l: s.format + ' · ' + s.requirement, f: foto(s), abre: s })) },
     { id: 'tucontu', n: 'TuconTu', l: 'Accesorios artesanales para el cabello', f: 'assets/tucontu/tarjeta-tucontu.jpg',
       items: lineas.map(x => ({ id: x.id, n: x.nombre, l: x.largo + ' cm · ' + x.linea, f: x.fotos[0],
         abre: { id: 'tucontu-' + x.id, title: 'TuconTu ' + x.nombre, heroTitle: x.nombre, description: x.arquetipo + '\n' + x.valores.join(' · '),
           format: x.largo + ' cm', duration: x.linea, image: x.fotos[0], fotos: x.fotos.slice(1), foto: true, urlAgenda: null } })) },
-    { id: 'gift', n: 'Gift card', l: 'Regala un viaje de autoconocimiento', f: 'assets/gift/gift-card.jpg',
+    { id: 'gift', n: 'Gift card', l: 'Regala un tiempo para conocerse', f: 'assets/gift/gift-card.jpg',
       items: ['tarot', 'carta-astral', 'constelaciones'].map(id => [id, `assets/gift/gift-${id}.jpg`])
-        .map(([id, f]) => ({ id: 'gift-' + id, n: svc(id).title, l: 'Gift Card · ' + svc(id).duration, f,
-          abre: { ...svc(id), heroTitle: 'Gift Card · ' + svc(id).title, image: f, foto: true, urlAgenda: null } })) }
+        .map(([id, f]) => ({ id: 'gift-' + id, n: svc(id).title, l: svc(id).format + ' · ' + svc(id).duration, f,
+          abre: { ...svc(id), description: svc(id).regalo || svc(id).description, heroTitle: 'Gift Card · ' + svc(id).title, image: f, foto: true, urlAgenda: null } })) }
   ];
   // la bienvenida: una imagen quieta, sin marco ni sombra, que se funde
   // con la página; no es tarjeta ni botón, nada en ella invita a tocar
+  // lo que dicen todas las tarjetas de una sección sube al título, una vez; si difieren, cada tarjeta guarda lo suyo
+  T.forEach(t => { const ls = [...new Set(t.items.map(x => x.l))];
+    if (t.items.length > 1 && ls.length === 1 && ls[0]) { t.d = ls[0]; t.items.forEach(x => x.l = ''); } });
   root.innerHTML = `<div class="cda-esc"><header class="cda-p cda-dest"><div class="cda-slide">
     <i class="cda-fondo"><img src="${b.foto}"${b.foto_chica ? ` srcset="${b.foto_chica} 900w, ${b.foto} 1600w" sizes="(max-width: 600px) 100vw, 1200px"` : ''} alt=""></i>
-    <small>${b.antetitulo}</small><h2>${b.titulo}</h2><p>${b.bajada}</p></div></header>
+    <small>${b.antetitulo}</small><h2>${b.titulo}</h2><p>${b.bajada}</p>${b.pregunta ? `<p>${b.pregunta}</p>` : ''}</div></header>
   ${rama('Autoconocimiento', 31)}${rama('La Tienda', 70)}
   <button class="cda-p cda-historia" data-historia="1"><img src="assets/rama.svg" alt="">Historia</button>
-  ${T.map(t => `<button class="cda-p cda-card" data-id="${t.id}" style="--f:url('${t.f}')"><img src="${t.f}" alt=""><b>${t.n}</b></button>
+  ${T.map(t => `<button class="cda-p cda-card" data-id="${t.id}" style="--f:url('${t.f}')"><img src="${t.f}" alt=""><b>${t.n}</b>${t.d ? `<small class="cda-dato">${t.d}</small>` : ''}</button>
     <div class="cda-p cda-escena" data-escena="${t.id}">${t.items.map(x => `
-      <button class="cda-item" data-item="${x.id}"><img src="${x.f}" alt=""><b>${x.n}</b><span>${x.l}</span></button>`).join('')}</div>`).join('')}</div>`;
+      <button class="cda-item" data-item="${x.id}"><img src="${x.f}" alt=""><span class="cda-sello"><b>${x.n}</b>${x.l ? `<span>${x.l}</span>` : ''}</span></button>`).join('')}</div>`).join('')}</div>`;
   // ?abre=cursos&item=curso-tarot-2026 llega con esa tarjeta abierta (un QR, un enlace)
   const q = new URLSearchParams(location.search);
   coloca(T.some(t => t.id === q.get('abre')) ? q.get('abre') : null, q.get('item'));
