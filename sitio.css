@@ -7567,3 +7567,5 @@ main[style] > .eyebrow { font-size: 12px !important; }
 /* en el teléfono el título abierto lleva su botón y, debajo, sus datos: la fila de tarjetas baja para dejarle aire */
 @media (max-width:600px){ .cda .cda-escena{top:calc(12% + 26px);height:calc(68% - 26px)} }
 @media (max-width:340px){ .cda .cda-card.titulo b{font-size:24px} }
+/* el título abierto empieza arriba de su caja y crece hacia abajo, donde hay aire: ni el botón ni sus datos se recortan */
+@media (max-width:600px){ .cda .cda-card.titulo{justify-content:flex-start;overflow:visible} }
