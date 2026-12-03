@@ -11,7 +11,7 @@ Sitio de una sola página para acompañamientos de Terapia Floral Evolutiva, Tar
 - `assets/` — imágenes e íconos.
 - `colores.js` — Colores del Alma, la tienda en una pantalla, montada en `.cda` dentro de `#tucontu`. Lee `tienda/bienvenida.json`, `tienda/lineas.json` y `tienda/colores-algodon.json`.
 - `tienda/bienvenida.json` — la bienvenida con que abre Colores del Alma: una imagen quieta, no un botón.
-- `tienda/lineas.json` — las 3 líneas de TuconTu: Perséfone, Afrodita, Héstia.
+- `tienda/lineas.json` — las 3 líneas de TuconTu: Perséfone, Afrodita, Hestia.
 - `blog.js` y `blog/entradas.json` — el blog, en modo lectura. Sin entradas, el botón Blog no se muestra.
 
 ## La imagen al compartir (iMessage, WhatsApp…)

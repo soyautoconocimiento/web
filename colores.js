@@ -51,10 +51,10 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
       items: lineas.map(x => ({ id: x.id, n: x.nombre, l: x.largo + ' cm · ' + x.linea, f: x.fotos[0],
         abre: { id: 'tucontu-' + x.id, title: 'TuconTu ' + x.nombre, heroTitle: x.nombre, description: x.arquetipo + '\n' + x.valores.join(' · '),
           format: x.largo + ' cm', duration: x.linea, image: x.fotos[0], fotos: x.fotos.slice(1), foto: true, urlAgenda: null } })) },
-    { id: 'gift', n: 'Gift card', l: 'Regala un tiempo para conocerse', f: 'assets/gift/gift-card.jpg',
+    { id: 'gift', n: 'Regalo', l: 'Regala un tiempo para conocerse', f: 'assets/gift/gift-card.jpg',
       items: ['tarot', 'carta-astral', 'constelaciones'].map(id => [id, `assets/gift/gift-${id}.jpg`])
         .map(([id, f]) => ({ id: 'gift-' + id, n: svc(id).title, l: svc(id).format + ' · ' + svc(id).duration, f,
-          abre: { ...svc(id), description: svc(id).regalo || svc(id).description, heroTitle: 'Gift Card · ' + svc(id).title, image: f, foto: true, urlAgenda: null } })) }
+          abre: { ...svc(id), description: svc(id).regalo || svc(id).description, heroTitle: 'Regalo · ' + svc(id).title, image: f, foto: true, urlAgenda: null } })) }
   ];
   // la bienvenida: una imagen quieta, sin marco ni sombra, que se funde
   // con la página; no es tarjeta ni botón, nada en ella invita a tocar

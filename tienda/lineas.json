@@ -6,7 +6,7 @@
       "fotos": ["assets/tucontu/lineas/persefone-puesta.jpg", "assets/tucontu/lineas/persefone-puesta-cuadrada.jpg", "assets/tucontu/lineas/persefone-a.jpg", "assets/tucontu/lineas/persefone-b.jpg"] },
     { "id": "afrodita", "nombre": "Afrodita", "arquetipo": "La Creadora", "largo": 60, "linea": "Línea adulta estándar",
       "valores": ["Presencia", "Creatividad", "Belleza", "Vinculación"], "precio": null, "fotos": ["assets/tucontu/lineas/afrodita-puesta.jpg", "assets/tucontu/lineas/afrodita-puesta.jpg", "assets/tucontu/lineas/afrodita-a.jpg", "assets/tucontu/lineas/afrodita-b.jpg"] },
-    { "id": "hestia", "nombre": "Héstia", "arquetipo": "La Sacerdotisa", "largo": 90, "linea": "Línea artesanal extra largo",
+    { "id": "hestia", "nombre": "Hestia", "arquetipo": "La Sacerdotisa", "largo": 90, "linea": "Línea artesanal extra largo",
       "valores": ["Centro", "Sabiduría", "Transformación", "Interioridad"], "precio": null, "fotos": ["assets/tucontu/lineas/hestia-puesta.jpg", "assets/tucontu/lineas/hestia-puesta.jpg", "assets/tucontu/lineas/hestia-a.jpg", "assets/tucontu/lineas/hestia-b.jpg"] }
   ],
   "historia": {
