@@ -2,14 +2,13 @@
 // Tocar una tarjeta la vuelve título, entra lo suyo y las otras
 // quedan chicas abajo; tocar el título vuelve. Nada sale de aquí.
 // Se monta en .cda; lo usa index.html. Datos: data.js,
-// tienda/lineas.json y tienda/destacados.json.
+// tienda/lineas.json y tienda/bienvenida.json.
 (() => {
 const root = document.querySelector('.cda'); if (!root) return;
 const S = SITE_DATA, svc = id => S.services.concat(S.courses).find(s => s.id === id);
 // la foto de cada servicio, la misma que en todo el sitio
 const foto = s => window.offerImage ? offerImage(s) : s.image;
-// visto: la tienda está en pantalla; inicio: el carrusel a su primera
-let T, D, A, foco = null, visto = false, inicio = () => {};
+let T, A, foco = null;
 
 // la historia de TuconTu: una lectura aparte, a pantalla completa, de
 // lado, en tres páginas: la historia, la galería (todas las fotos en
@@ -38,7 +37,7 @@ function historia(h) {
 }
 const lee = () => { leer.showModal(); leer.querySelector('.cda-pags').scrollLeft = 0; };
 
-function arma([dest, { lineas, historia: h }, alg]) {
+function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
   A = alg;
   historia(h);
   // cada tarjeta y lo que trae adentro; abre: lo que hace tocar un ítem
@@ -57,12 +56,11 @@ function arma([dest, { lineas, historia: h }, alg]) {
         .map(([id, f]) => ({ id: 'gift-' + id, n: svc(id).title, l: 'Gift Card · ' + svc(id).duration, f,
           abre: { ...svc(id), heroTitle: 'Gift Card · ' + svc(id).title, image: f, foto: true, urlAgenda: null } })) }
   ];
-  D = dest.destacados;
-  root.innerHTML = `<div class="cda-esc"><section class="cda-p cda-dest" aria-label="Destacados"><div class="cda-slides">${D.map(d => `
-    <div class="cda-slide"><img src="${d.foto}"${d.foto_chica ? ` srcset="${d.foto_chica} 900w, ${d.foto} 1600w" sizes="(max-width: 600px) 100vw, 1200px"` : ''} alt="">
-      <small>${d.antetitulo}</small><h2>${d.titulo}</h2><p>${d.bajada}</p>
-      ${d.abre ? `<button class="cda-ver" data-abre="${d.abre}" data-item="${d.item || ''}">Ver →</button>` : ''}</div>`).join('')}</div>
-    <div class="cda-puntos">${D.map((_, i) => `<button data-punto="${i}" aria-label="Destacado ${i + 1}"></button>`).join('')}</div></section>
+  // la bienvenida: una imagen quieta, sin marco ni sombra, que se funde
+  // con la página; no es tarjeta ni botón, nada en ella invita a tocar
+  root.innerHTML = `<div class="cda-esc"><header class="cda-p cda-dest"><div class="cda-slide">
+    <i class="cda-fondo"><img src="${b.foto}"${b.foto_chica ? ` srcset="${b.foto_chica} 900w, ${b.foto} 1600w" sizes="(max-width: 600px) 100vw, 1200px"` : ''} alt=""></i>
+    <small>${b.antetitulo}</small><h2>${b.titulo}</h2><p>${b.bajada}</p></div></header>
   ${rama('Autoconocimiento', 31)}${rama('La Tienda', 70)}
   <button class="cda-p cda-historia" data-historia="1"><img src="assets/rama.svg" alt="">Historia</button>
   ${T.map(t => `<button class="cda-p cda-card" data-id="${t.id}" style="--f:url('${t.f}')"><img src="${t.f}" alt=""><b>${t.n}</b></button>
@@ -71,7 +69,6 @@ function arma([dest, { lineas, historia: h }, alg]) {
   // ?abre=cursos&item=curso-tarot-2026 llega con esa tarjeta abierta (un QR, un enlace)
   const q = new URLSearchParams(location.search);
   coloca(T.some(t => t.id === q.get('abre')) ? q.get('abre') : null, q.get('item'));
-  carrusel();
 }
 
 // una rama de olivo a cada lado del nombre de una fila
@@ -93,7 +90,6 @@ function pon(f, item) {
 function coloca(f, item) {
   foco = f; root.classList.toggle('abierta', !!f); root.dataset.foco = f || '';
   root.querySelector('.cda-historia').inert = f !== 'tucontu';
-  if (!f) inicio();
   const otros = T.map(t => t.id).filter(i => i !== f);
   root.querySelectorAll('.cda-card').forEach(c => { const i = c.dataset.id;
     const r = !f ? reposo[i] : i === f ? [0, 0, 100, 9] : [83, otros.indexOf(i) * 33.8, 32.4, 17];
@@ -108,32 +104,8 @@ function coloca(f, item) {
   if (x) x.parentElement.scrollLeft = x.offsetLeft - (x.parentElement.clientWidth - x.offsetWidth) / 2;
 }
 
-// el carrusel avanza solo; si alguien lo mueve, espera. Se mueve
-// con transform, sin scroll: en iPhone, un scroll programado dentro
-// de la sección hacía que la página volviera arriba
-let arrastre = 0;
-function carrusel() {
-  const s = root.querySelector('.cda-slides'), puntos = [...root.querySelectorAll('[data-punto]')];
-  let actual = 0, quieto = 0, x0 = null, rueda = 0;
-  const ve = i => { actual = (i + D.length) % D.length; s.style.transform = `translateX(${-actual * 100}%)`;
-    puntos.forEach((p, k) => p.classList.toggle('on', k === actual)); };
-  const mueve = d => { quieto = Date.now(); ve(actual + d); };
-  // el dedo: deslizar a un lado cambia; arriba o abajo es de la página
-  s.addEventListener('pointerdown', e => { x0 = e.clientX; quieto = Date.now(); });
-  s.addEventListener('pointercancel', () => x0 = null);
-  s.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) { arrastre = Date.now(); mueve(dx < 0 ? 1 : -1); } });
-  s.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 20 && Date.now() - rueda > 700) {
-    rueda = Date.now(); mueve(e.deltaX > 0 ? 1 : -1); } }, { passive: true });
-  root.addEventListener('click', e => { const b = e.target.closest('[data-punto]'); if (b) { quieto = Date.now(); ve(+b.dataset.punto); } });
-  setInterval(() => { if (visto && !foco && !document.hidden && Date.now() - quieto > 8000) ve(actual + 1); }, 6000);
-  // volver a la tienda es volver a Colores del Alma, la primera
-  inicio = () => { quieto = Date.now(); ve(0); };
-  ve(0);
-}
-
 root.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || b.dataset.punto || Date.now() - arrastre < 300) return;
+  const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.historia) lee();
   else if (b.dataset.abre) pon(b.dataset.abre, b.dataset.item);
   else if (b.dataset.id) pon(foco === b.dataset.id ? null : b.dataset.id);
@@ -198,9 +170,9 @@ caja.closest('dialog').addEventListener('close', () => { if (caja.hidden) return
   caja.hidden = true; caja.innerHTML = ''; wa.firstChild.textContent = 'Conversar '; wa.removeAttribute('aria-disabled');
   const d = caja.closest('dialog'); d.classList.remove('es-tucontu'); d.querySelectorAll('.dc-fotos, .dc-fotos-puntos').forEach(e => e.remove()); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && foco && !document.querySelector('dialog[open]')) pon(null); });
-// al volver a la sección, el carrusel en la primera; al irse, todo vuelve a su lugar
-new IntersectionObserver(([e]) => { visto = e.isIntersecting; if (T) visto ? inicio() : coloca(null); })
+// al irse de la sección, todo vuelve a su lugar
+new IntersectionObserver(([e]) => { if (T && !e.isIntersecting) coloca(null); })
   .observe(root.closest('section') || root);
 
-Promise.all(['tienda/destacados.json', 'tienda/lineas.json', 'tienda/colores-algodon.json'].map(u => fetch(u).then(r => r.json()))).then(arma);
+Promise.all(['tienda/bienvenida.json', 'tienda/lineas.json', 'tienda/colores-algodon.json'].map(u => fetch(u).then(r => r.json()))).then(arma);
 })();
