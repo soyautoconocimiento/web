@@ -99,6 +99,12 @@ function pon(f, item) {
 function coloca(f, item) {
   foco = f; root.classList.toggle('abierta', !!f); root.dataset.foco = f || '';
   root.querySelector('.cda-historia').inert = f !== 'tucontu';
+  // Historia vive bajo las piezas de TuconTu, al centro del aire entre ellas y las tarjetas chicas: se mide al abrir
+  if (f === 'tucontu') requestAnimationFrame(() => setTimeout(() => {
+    const h = root.querySelector('.cda-historia'), base = h.offsetParent.getBoundingClientRect();   // su caja de referencia
+    const bajo = Math.max(...[...root.querySelectorAll('[data-escena="tucontu"] .cda-item')].map(x => x.getBoundingClientRect().bottom));
+    const chicas = Math.min(...[...root.querySelectorAll('.cda-card.chica')].map(x => x.getBoundingClientRect().top));
+    h.style.top = ((bajo + chicas) / 2 - base.top) + 'px'; }, 650));
   const otros = T.map(t => t.id).filter(i => i !== f);
   root.querySelectorAll('.cda-card').forEach(c => { const i = c.dataset.id;
     const r = !f ? reposo[i] : i === f ? [0, 0, 100, 9] : [83, otros.indexOf(i) * 33.8, 32.4, 17];

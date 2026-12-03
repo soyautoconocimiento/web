@@ -7569,3 +7569,5 @@ main[style] > .eyebrow { font-size: 12px !important; }
 @media (max-width:340px){ .cda .cda-card.titulo b{font-size:24px} }
 /* el título abierto empieza arriba de su caja y crece hacia abajo, donde hay aire: ni el botón ni sus datos se recortan */
 @media (max-width:600px){ .cda .cda-card.titulo{justify-content:flex-start;overflow:visible} }
+/* Historia: bajo las piezas de TuconTu, al centro, entre ellas y las tarjetas chicas (colores.js mide su lugar) */
+.cda .cda-historia{left:50%;right:auto;translate:-50% -50%}
