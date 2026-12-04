@@ -47,7 +47,7 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
       items: S.services.filter(s => s.id !== S.hero).map(s => ({ id: s.id, n: s.title, l: s.format + ' · ' + s.duration, f: foto(s), abre: s })) },
     { id: 'cursos', n: 'Cursos', n2: 'para aprender', l: 'Astrología y Tarot', f: 'assets/tarjeta-cursos.jpg',
       items: S.courses.map(s => ({ id: s.id, n: s.title, l: s.format + ' · ' + s.requirement, f: foto(s), abre: s })) },
-    { id: 'tucontu', n: 'TuconTu', n2: 'exprésate', l: 'Accesorios artesanales para el cabello', f: 'assets/tucontu/tarjeta-tucontu.jpg',
+    { id: 'tucontu', n: 'TuconTu', n2: 'exprésate', pronto: true, l: 'Accesorios artesanales para el cabello', f: 'assets/tucontu/tarjeta-tucontu.jpg',
       items: lineas.map(x => ({ id: x.id, n: x.nombre, l: x.largo + ' cm · ' + x.linea, f: x.fotos[0],
         abre: { id: 'tucontu-' + x.id, title: 'TuconTu ' + x.nombre, heroTitle: x.nombre, description: x.arquetipo + '\n' + x.valores.join(' · '),
           format: x.largo + ' cm', duration: x.linea, image: x.fotos[0], fotos: x.fotos.slice(1), foto: true, urlAgenda: null } })) },
@@ -66,7 +66,7 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
     <small>${b.antetitulo}</small><h2>${b.titulo}</h2>${b.pregunta ? `<p class="cda-turnos"><span>${b.bajada}</span><span>${b.pregunta}</span></p>` : `<p>${b.bajada}</p>`}</div></header>
   ${rama('Autoconocimiento', 31)}${rama('La Tienda', 70)}
   <button class="cda-p cda-historia" data-historia="1"><img src="assets/rama.svg" alt="">Historia</button>
-  ${T.map(t => `<button class="cda-p cda-card" data-id="${t.id}" style="--f:url('${t.f}')"><img src="${t.f}" alt=""><b>${t.n}${t.n2 ? `<em class="cda-n2"> ${t.n2}</em>` : ''}</b>${t.d ? `<small class="cda-dato">${t.d}</small>` : ''}</button>
+  ${T.map(t => `<button class="cda-p cda-card${t.pronto ? ' pronto' : ''}" data-id="${t.id}"${t.pronto ? ' aria-disabled="true"' : ''} style="--f:url('${t.f}')"><img src="${t.f}" alt="">${t.pronto ? '<span class="cda-pronto" aria-hidden="true">Pronto</span>' : ''}<b>${t.n}${t.n2 ? `<em class="cda-n2"> ${t.n2}</em>` : ''}</b>${t.d ? `<small class="cda-dato">${t.d}</small>` : ''}</button>
     <div class="cda-p cda-escena" data-escena="${t.id}">${t.items.map(x => `
       <button class="cda-item" data-item="${x.id}"><img src="${x.f}" alt=""><span class="cda-sello"><b>${x.n}</b>${x.l ? `<span>${x.l}</span>` : ''}</span></button>`).join('')}</div>`).join('')}</div>`;
   // las dos frases de la bienvenida se turnan en el mismo lugar, con calma: así la bienvenida guarda alto para una
@@ -77,7 +77,7 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
     setInterval(() => { if (quieto || document.hidden || foco) return; turnos.children[k].classList.remove('on'); k = 1 - k; turnos.children[k].classList.add('on'); }, 7000); }
   // ?abre=cursos&item=curso-tarot-2026 llega con esa tarjeta abierta (un QR, un enlace)
   const q = new URLSearchParams(location.search);
-  coloca(T.some(t => t.id === q.get('abre')) ? q.get('abre') : null, q.get('item'));
+  coloca(T.some(t => t.id === q.get('abre') && !t.pronto) ? q.get('abre') : null, q.get('item'));
 }
 
 // una rama de olivo a cada lado del nombre de una fila
@@ -112,7 +112,7 @@ function coloca(f, item) {
   root.querySelectorAll('.cda-card').forEach(c => { const i = c.dataset.id;
     const r = !f ? reposo[i] : i === f ? [0, 0, 100, 9] : [83, otros.indexOf(i) * 33.8, 32.4, 17];
     c.classList.toggle('titulo', i === f); c.classList.toggle('chica', !!f && i !== f);
-    c.setAttribute('aria-label', i === f ? 'Volver a Colores del Alma' : (t => t.n + (t.n2 ? ' ' + t.n2 : ''))(T.find(t => t.id === i)));
+    c.setAttribute('aria-label', i === f ? 'Volver a Colores del Alma' : (t => t.n + (t.n2 ? ' ' + t.n2 : '') + (t.pronto ? ', pronto' : ''))(T.find(t => t.id === i)));
     Object.assign(c.style, { top: r[0] + '%', left: r[1] + '%', width: r[2] + '%', height: r[3] + '%' }); });
   root.querySelectorAll('.cda-escena').forEach(e => { e.classList.toggle('on', e.dataset.escena === f); e.inert = e.dataset.escena !== f; });
   root.querySelector('.cda-dest').inert = !!f;
@@ -126,6 +126,7 @@ root.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.historia) lee();
   else if (b.dataset.abre) pon(b.dataset.abre, b.dataset.item);
+  else if (b.classList.contains('pronto')) return;   // una sección que aún no abre: su cortina dice Pronto
   else if (b.dataset.id) pon(foco === b.dataset.id ? null : b.dataset.id);
   else if (b.dataset.item) { const x = T.find(t => t.id === foco).items.find(x => x.id === b.dataset.item);
     if (window.openOffer) { openOffer(x.abre, b); if (foco === 'tucontu') elige(x.abre); } }
