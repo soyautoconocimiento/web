@@ -7574,11 +7574,10 @@ main[style] > .eyebrow { font-size: 12px !important; }
 /* Historia aparece solo cuando ya está en su lugar (colores.js la mide): nunca se la ve viajar ni tapar texto */
 .cda[data-foco=tucontu] .cda-historia:not(.colocada){opacity:0!important;pointer-events:none!important}
 
-/* TuconTu, por ahora: una cortina suave sobre su tarjeta y la palabra Pronto; la tarjeta no abre */
+/* TuconTu, por ahora: una cortina suave sobre su tarjeta, solo la palabra Pronto, sin el nombre; la tarjeta no abre */
 .cda .cda-card.pronto{cursor:default}
 .cda .cda-card.pronto::after{background:#fcf8f0b8;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.cda .cda-card.pronto b{color:#735626;text-shadow:none;opacity:.75}
-.cda .cda-card.pronto .cda-n2{display:none}
+.cda .cda-card.pronto b{display:none}
 .cda-pronto{position:absolute;inset:0;display:grid;place-items:center;font:italic 500 30px/1 'Cormorant Garamond',Cormorant,serif;letter-spacing:.06em;color:#8a6a35;pointer-events:none}
-.cda .cda-card.chica .cda-pronto{font-size:20px;place-items:start center;padding-top:10px}
-@media (max-width:600px){ .cda-pronto{font-size:24px} .cda .cda-card.chica .cda-pronto{font-size:16px;padding-top:6px} }
+.cda .cda-card.chica .cda-pronto{font-size:20px}
+@media (max-width:600px){ .cda-pronto{font-size:24px} .cda .cda-card.chica .cda-pronto{font-size:17px} }

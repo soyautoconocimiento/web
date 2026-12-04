@@ -112,7 +112,7 @@ function coloca(f, item) {
   root.querySelectorAll('.cda-card').forEach(c => { const i = c.dataset.id;
     const r = !f ? reposo[i] : i === f ? [0, 0, 100, 9] : [83, otros.indexOf(i) * 33.8, 32.4, 17];
     c.classList.toggle('titulo', i === f); c.classList.toggle('chica', !!f && i !== f);
-    c.setAttribute('aria-label', i === f ? 'Volver a Colores del Alma' : (t => t.n + (t.n2 ? ' ' + t.n2 : '') + (t.pronto ? ', pronto' : ''))(T.find(t => t.id === i)));
+    c.setAttribute('aria-label', i === f ? 'Volver a Colores del Alma' : (t => t.pronto ? 'Pronto' : t.n + (t.n2 ? ' ' + t.n2 : ''))(T.find(t => t.id === i)));
     Object.assign(c.style, { top: r[0] + '%', left: r[1] + '%', width: r[2] + '%', height: r[3] + '%' }); });
   root.querySelectorAll('.cda-escena').forEach(e => { e.classList.toggle('on', e.dataset.escena === f); e.inert = e.dataset.escena !== f; });
   root.querySelector('.cda-dest').inert = !!f;
