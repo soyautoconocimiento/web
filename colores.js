@@ -96,6 +96,8 @@ let muda;
 function pon(f, item) {
   const cs = [...root.querySelectorAll('.cda-card')], otras = cs;
   clearTimeout(muda); cs.forEach(c => c.classList.remove('apaga', 'quieta', 'llega'));
+  // llegada directa desde el blog: la tarjeta queda abierta de una vez, sin pasar por la tienda
+  if (window.SoySaltoDirecto) { coloca(f, item); return; }
   otras.forEach(c => c.classList.add('apaga'));
   muda = setTimeout(() => { otras.forEach(c => c.classList.add('quieta')); coloca(f, item); root.offsetWidth;
     otras.forEach(c => { c.classList.remove('quieta', 'apaga'); c.classList.add('llega'); });

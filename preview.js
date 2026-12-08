@@ -305,7 +305,7 @@
       return;
     }
     if (addHistoryEntry) history.pushState(null, '', `${location.pathname}${location.search}#${hashOf(target.id)}`);
-    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches || window.SoySaltoDirecto ? 'auto' : 'smooth';
     stage.scrollTo({ top: sectionTop(target), behavior });
   }
 

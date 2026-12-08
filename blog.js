@@ -4,11 +4,18 @@
 // en su lugar. Sin view transitions: nada se escala ni rebota.
 (() => {
 const pluma = document.querySelector('.blog-open'), lectura = document.querySelector('.lectura');
+// el glifo del Blog: un libro abierto, trazado a mano, con dos líneas de texto en cada página
+const LIBRO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M12 7.3C9.6 5.7 6.6 5.2 3.6 5.8V18.6C6.6 18 9.6 18.4 12 20"/>' +
+  '<path d="M12 7.3C14.4 5.7 17.4 5.2 20.4 5.8V18.6C17.4 18 14.4 18.4 12 20"/>' +
+  '<path d="M12 7.3V20"/>' +
+  '<path d="M6.2 9.6C7.4 9.2 8.6 9.3 9.6 9.8M6.2 12.6C7.4 12.2 8.6 12.3 9.6 12.8"/>' +
+  '<path d="M14.4 9.8C15.4 9.3 16.6 9.2 17.8 9.6M14.4 12.8C15.4 12.3 16.6 12.2 17.8 12.6"/></svg>';
 const img = src => src ? `<img src="${src}" alt="">` : '';
 const meta = e => `<span class="lectura-meta">${e.minutos} min · ${e.tema}</span>`;
 let E = [], cierre = 0;
 
-const lista = () => '<h2>Lecturas</h2>' + E.map(e => `<button class="lectura-entrada" data-leer="${e.id}">
+const lista = () => '<h2>Blog</h2>' + E.map(e => `<button class="lectura-entrada" data-leer="${e.id}">
   ${img(e.imagen)}<h3>${e.titulo}</h3>${meta(e)}<p>${e.resumen}</p></button>`).join('');
 // al final, el enlace a la tienda: vuelve a la sección de TuconTu (Colores del Alma)
 const entrada = e => `${img(e.imagen)}${meta(e)}<h2>${e.titulo}</h2>${e.texto.map(p => `<p>${p}</p>`).join('')}
@@ -25,7 +32,8 @@ function lee() {
   if (u.href !== location.href) history.replaceState(history.state, '', u);
   lectura.dataset.entrada = l && e ? e.id : '';
   // el encabezado solo lleva glifos: la pluma, o la flecha para volver
-  pluma.innerHTML = l ? '<img src="assets/blog/volver.svg" alt="">' : '<img src="assets/blog/pluma.svg" alt="">';
+  // el libro: el mismo trazo que los símbolos del menú (color del encabezado)
+  pluma.innerHTML = l ? '<img src="assets/blog/volver.svg" alt="">' : LIBRO;
   pluma.setAttribute('aria-label', l ? 'Volver' : 'Blog');
   clearTimeout(cierre);
   if (l) {
@@ -59,22 +67,19 @@ lectura.addEventListener('click', e => {
   }
   if (e.target.closest('[data-tienda]')) {
     e.preventDefault();
-    // cierra el panel sin sumar historia, y luego lleva a la sección de la tienda
+    // un solo paso, sin etapas: la tienda ya está en TuconTu, con su tarjeta abierta, cuando el panel se retira.
+    // Sin fundidos ni desplazamiento suave: nada intermedio se ve
+    const tienda = document.querySelector('.stage'), destino = document.getElementById('tucontu');
+    tienda.style.transition = 'none'; tienda.style.opacity = '1';
+    window.SoySaltoDirecto = true;   // preview.js y colores.js: llegada directa, sin animar el trayecto
     history.replaceState({ ...history.state, leer: null }, '');
     lee();
-    // un solo movimiento: la tienda se desvanece, salta directo a TuconTu (sin recorrer las secciones) y vuelve
-    const tienda = document.querySelector('.stage'), destino = document.getElementById('tucontu');
-    tienda.style.transition = 'opacity .25s ease'; tienda.style.opacity = '0';
-    setTimeout(() => {
-      destino.scrollIntoView({ behavior: 'instant', block: 'start' });
-      // si el hash ya es #colores, asignarlo no dispara nada: se avisa como si fuera un cambio de historia
-      if (location.hash === '#colores') dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
-      else location.hash = 'colores';
-      requestAnimationFrame(() => { tienda.style.opacity = '1'; });
-      setTimeout(() => { tienda.style.transition = ''; tienda.style.opacity = ''; }, 400);
-    }, 260);
-    // y abre la tarjeta TuconTu, como si se hubiera tocado en Colores del Alma (si ya está abierta, no se cierra)
-    setTimeout(() => { const c = document.querySelector('.cda-card[data-id="tucontu"]'); if (c && !c.classList.contains('titulo')) c.click(); }, 700);
+    destino.scrollIntoView({ behavior: 'instant', block: 'start' });
+    // si el hash ya es #colores, asignarlo no dispara nada: se avisa como si fuera un cambio de historia
+    if (location.hash === '#colores') dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+    else location.hash = 'colores';
+    const c = document.querySelector('.cda-card[data-id="tucontu"]'); if (c && !c.classList.contains('titulo')) c.click();
+    setTimeout(() => { window.SoySaltoDirecto = false; tienda.style.transition = ''; tienda.style.opacity = ''; }, 500);
   }
 });
 

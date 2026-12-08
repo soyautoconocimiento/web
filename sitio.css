@@ -7213,13 +7213,13 @@ html body.editorial-preview .main-nav { order: 4; }
 .lectura-cierre .text-link { font-size: 15px; }
 .lectura-compartir { display: block; margin: 1.1rem auto 0; padding: 0 0 .25rem; background: none; border: 0; font: 500 14px/1.2 Lora, Georgia, serif; color: #735626; letter-spacing: .02em; cursor: pointer; }
 /* la pluma y la flecha del encabezado: solo glifos, sin palabra */
-.blog-open img { display: block; width: 24px; height: 24px; }
+.blog-open img, .blog-open svg { display: block; width: 24px; height: 24px; }
 /* en el teléfono el encabezado lleva solo Menú; la pluma aparece únicamente al leer (para volver) y Lecturas va en el menú */
 .nav-lecturas { display: none; }
 @media (max-width: 47.5rem) {
   html body.editorial-preview .blog-open { display: none; }
   html body.editorial-preview.leyendo .blog-open { display: flex; }
-  .nav-lecturas { display: block; padding: 1.625rem 0 1.5rem; background: none; border: 0; color: var(--header-text); font-family: 'Marcellus', Georgia, serif; font-size: 0.82rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+  .nav-lecturas { display: flex; flex-direction: row-reverse; justify-content: flex-start; align-items: center; gap: .6rem; width: 100%; padding: 1.625rem 0 1.5rem; background: none; border: 0; color: var(--header-text); font-family: 'Marcellus', Georgia, serif; font-size: 0.82rem; font-weight: 400; letter-spacing: .14em; text-transform: none; cursor: pointer; }
 }
 /* los glifos de la pieza, trazados a mano, van pequeños y sin recorte; no una foto */
 .lectura img[src$=".svg"] { width: auto; max-height: 64px; height: 64px; margin: 0 auto 1.25rem; border-radius: 0; object-fit: contain; }
