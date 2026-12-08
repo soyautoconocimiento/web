@@ -7196,28 +7196,44 @@ html body.editorial-preview .soy-open { order: 1; }
 html body.editorial-preview .blog-open { order: 2; }
 html body.editorial-preview .menu-toggle { order: 3; margin-left: auto; }
 html body.editorial-preview .main-nav { order: 4; }
-.leyendo .stage, .leyendo .journey-footer { visibility: hidden; }
+/* el blog es un panel que se despliega desde la derecha; la tienda queda detrás, apagada */
+.leyendo .stage { opacity: .35; pointer-events: none; transition: opacity .5s ease; }
+.leyendo .journey-footer { visibility: hidden; }
 .lectura {
-  position: fixed; inset: var(--header-height) 0 0; z-index: 20; overflow-y: auto;
-  padding: .5rem 1rem 3rem; background: #f8f5ec; color: #1c2430; font: 1rem/1.55 Lora, Georgia, serif;
+  position: fixed; inset: var(--header-height) 0 0 auto; width: min(460px, 100vw); z-index: 20; overflow-y: auto;
+  padding: 1.5rem 1.25rem 4rem; background: #faf7f1; color: #24323f; font: 17px/1.6 Lora, Georgia, serif;
+  border-left: 1px solid #cbbb9e; box-shadow: -18px 0 40px rgba(20, 40, 60, .12);
+  transform: translateX(100%); transition: transform .5s cubic-bezier(.2, .7, .2, 1);
 }
+.lectura.abierto { transform: none; }
+/* el cierre: el botón del sitio (button-outline), con la rama dibujada a mano y la tipografía del blog */
+/* el cierre: la rama a mano y el enlace de texto que ya usa el sitio (.text-link), sin caja */
+.lectura-cierre { margin: 2.5rem auto 0; text-align: center; }
+.lectura-cierre img { display: block; width: 56px; height: auto; margin: 0 auto 1rem; }
+.lectura-cierre .text-link { font-size: 15px; }
+.lectura-compartir { display: block; margin: 1.1rem auto 0; padding: 0 0 .25rem; background: none; border: 0; font: 500 14px/1.2 Lora, Georgia, serif; color: #735626; letter-spacing: .02em; cursor: pointer; }
+/* la pluma y la flecha del encabezado: solo glifos, sin palabra */
+.blog-open img { display: block; width: 24px; height: 24px; }
+/* en el teléfono el encabezado lleva solo Menú; la pluma aparece únicamente al leer (para volver) y Lecturas va en el menú */
+.nav-lecturas { display: none; }
+@media (max-width: 47.5rem) {
+  html body.editorial-preview .blog-open { display: none; }
+  html body.editorial-preview.leyendo .blog-open { display: flex; }
+  .nav-lecturas { display: block; padding: 1.625rem 0 1.5rem; background: none; border: 0; color: var(--header-text); font-family: 'Marcellus', Georgia, serif; font-size: 0.82rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+}
+/* los glifos de la pieza, trazados a mano, van pequeños y sin recorte; no una foto */
+.lectura img[src$=".svg"] { width: auto; max-height: 64px; height: 64px; margin: 0 auto 1.25rem; border-radius: 0; object-fit: contain; }
+/* el blog usa la misma voz que el lector de TuconTu (cda-leer), sin compartir su contenido */
 .lectura > * { max-width: 40rem; margin-inline: auto; }
-.lectura h2, .lectura h3 { font: 500 2rem/1.05 'Cormorant Garamond', serif; color: #a17b3e; margin: .2rem auto; }
-.lectura h3 { font-size: 1.6rem; }
-.lectura img { display: block; width: 100%; max-height: 38dvh; object-fit: cover; border-radius: 1.1rem; margin-bottom: .6rem; }
-.lectura p { margin: .4rem auto; }
-.lectura-meta { font: .8rem Marcellus, serif; letter-spacing: .08em; color: #a17b3e; }
-.lectura-entrada { display: block; width: 100%; text-align: left; padding: 1.1rem 0; border: 0; border-bottom: 1px solid rgba(161, 123, 62, .25); background: none; font: inherit; color: inherit; cursor: pointer; }
+.lectura h2, .lectura h3 { font: 500 clamp(32px, 5vh, 46px)/1.05 'Cormorant Garamond', Cormorant, serif; color: #14283c; margin: .4rem auto .6rem; }
+.lectura h3 { font-size: clamp(24px, 3.6vh, 32px); }
+.lectura img { display: block; width: 100%; max-height: 46dvh; object-fit: cover; border-radius: 14px; margin-bottom: 1rem; }
+.lectura p { margin: 0 auto 1rem; }
+.lectura-meta { display: block; font: 500 13px/1.4 Lora, Georgia, serif; letter-spacing: .06em; color: #735626; text-transform: uppercase; }
+.lectura-entrada { display: block; width: 100%; text-align: left; padding: 1.2rem 0; border: 0; border-bottom: 1px solid #cbbb9e; background: none; font: inherit; color: inherit; cursor: pointer; }
+.lectura-entrada h3 { margin: .25rem 0; }
+.lectura-entrada p { color: #53616b; }
 .leyendo .site-header > :not(.blog-open) { pointer-events: none; opacity: .4; }
-/* los nombres solo durante el cambio del blog: la tienda tiene sus propias transiciones */
-.blog-cambia .stage { view-transition-name: sitio; }
-.blog-cambia .lectura { view-transition-name: lectura; }
-::view-transition-old(sitio) { animation: .45s both sitio-aparta; }
-::view-transition-new(sitio) { animation: .45s both reverse sitio-aparta; }
-::view-transition-new(lectura) { animation: .45s both lectura-sube; }
-::view-transition-old(lectura) { animation: .3s both reverse lectura-sube; }
-@keyframes sitio-aparta { to { transform: scale(.9); opacity: 0; } }
-@keyframes lectura-sube { from { transform: translateY(12%); opacity: 0; } }
 
 
 /* Colores del Alma, entrada d: el cuadrado. Vitrinear es quedarse

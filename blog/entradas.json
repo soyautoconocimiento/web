@@ -1,4 +1,20 @@
 {
   "_instrucciones": "Entradas del blog (modo lectura). Sin entradas, el botón Blog no se muestra. Las 3 muestras de noviembre de 2026 están en git. Cada entrada: id, titulo, tema, minutos, resumen, texto (lista de párrafos), imagen (opcional).",
-  "entradas": []
+  "entradas": [
+    {
+      "id": "tucontu-origen",
+      "titulo": "TuconTu: un accesorio que guarda una historia",
+      "tema": "TuconTu",
+      "minutos": 3,
+      "resumen": "De una frase repetida a una pieza hecha a mano: cómo nace TuconTu, qué cuenta su forma y cómo elegir una línea.",
+      "imagen": "assets/blog/glifos-tucontu.svg",
+      "texto": [
+        "Una amiga notó una frase que se repetía a menudo. De ella nació el nombre: la clave está en estar con una misma, volver a sí, reconocerse y elegirse.",
+        "Cada pieza de TuconTu se hace completamente a mano, a partir de una estructura de algodón y un colet. Ninguna es igual a otra.",
+        "Su forma cuenta cuatro partes. La trenza son tres hilos que se entrelazan: cuerpo, emoción y conciencia. La columna central es el eje, el centro y el sostén. El embarrilado es el recorrido de la vida: experiencias, vínculos y aprendizajes. La espiral es la evolución y la transformación. Volver no es retroceder.",
+        "Hay tres líneas, según el largo del cabello. Perséfone, La Exploradora, de 30 cm, es la línea infantil, con juego, descubrimiento, libertad e imaginación. Afrodita, La Creadora, de 60 cm, es la línea adulta estándar, con presencia, creatividad, belleza y vinculación. Hestia, La Sacerdotisa, de 90 cm, es la línea artesanal extra larga, con centro, sabiduría, transformación e interioridad.",
+        "Elegir los colores también es una forma de elegirse."
+      ]
+    }
+  ]
 }

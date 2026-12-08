@@ -4,6 +4,11 @@
     // El Bazar vive ahora dentro de Colores del Alma (colores.js)
     { id: 'tucontu', label: 'Colores del Alma' }
   ];
+  // cada sección tiene su propio nombre en la URL; la de Colores del Alma es #colores (su id interno sigue siendo tucontu)
+  const HASH = { tucontu: 'colores' };
+  const hashOf = id => HASH[id] || id;
+  const idDe = h => Object.keys(HASH).find(k => HASH[k] === h) || h;
+  const hallaPor = h => sections.find(s => `#${hashOf(s.id)}` === h) || sections.find(s => `#${s.id}` === h);
   const stage = document.getElementById('main');
   const layeredExperiencePrototype = new URLSearchParams(location.search).get('experiencia') === 'capas';
   const viewportExperience = window.SoyViewportExperience;
@@ -25,7 +30,7 @@
   const hasSnap = section => getComputedStyle(section).scrollSnapAlign !== 'none';
   const sectionTop = section => (hasSnap(section) ? section : section.previousElementSibling).offsetTop;
   let experienceState = viewportExperience.createState(
-    sections.find(section => `#${section.id}` === location.hash)?.id || 'inicio'
+    hallaPor(location.hash)?.id || 'inicio'
   );
   let experienceStep = experienceState.focus === 'acompanamientos' ? 'services' : experienceState.focus;
   if (layeredExperiencePrototype) document.body.classList.add('viewport-experience-prototype');
@@ -176,8 +181,8 @@
     journeyName.textContent = pages[index].label;
     previousPage.disabled = index === 0;
     nextPage.disabled = index === pages.length - 1;
-    if (location.hash !== `#${pages[index].id}`) {
-      history.replaceState(null, '', `${location.pathname}${location.search}#${pages[index].id}`);
+    if (location.hash !== `#${hashOf(pages[index].id)}`) {
+      history.replaceState(null, '', `${location.pathname}${location.search}#${hashOf(pages[index].id)}`);
     }
     if (sectionChanged) scheduleLayoutCheck();
   }
@@ -294,12 +299,12 @@
       if (target.id === experienceState.focus) return;
       if (addHistoryEntry) {
         const state = history.state && typeof history.state === 'object' ? history.state : {};
-        history.pushState({ ...state, soyExperienceFocus: target.id, soyExperienceStep: target.id === 'acompanamientos' ? 'services' : target.id }, '', `${location.pathname}${location.search}#${target.id}`);
+        history.pushState({ ...state, soyExperienceFocus: target.id, soyExperienceStep: target.id === 'acompanamientos' ? 'services' : target.id }, '', `${location.pathname}${location.search}#${hashOf(target.id)}`);
       }
       transitionLayeredTo(target.id);
       return;
     }
-    if (addHistoryEntry) history.pushState(null, '', `${location.pathname}${location.search}#${target.id}`);
+    if (addHistoryEntry) history.pushState(null, '', `${location.pathname}${location.search}#${hashOf(target.id)}`);
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     stage.scrollTo({ top: sectionTop(target), behavior });
   }
@@ -363,7 +368,7 @@
   });
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const targetId = link.getAttribute('href').slice(1);
-    const sectionIndex = sections.findIndex(section => section.id === targetId);
+    const sectionIndex = sections.findIndex(section => section.id === idDe(targetId));
     if (sectionIndex < 0) return;
     link.addEventListener('click', event => {
       event.preventDefault();
@@ -405,7 +410,7 @@
     setStageScrollPositionImmediately(sectionTop(initialSection));
   }
   function followLocationHash() {
-    const index = sections.findIndex(section => `#${section.id}` === location.hash);
+    const index = sections.indexOf(hallaPor(location.hash));
     if (index < 0) return;
     if (layeredExperiencePrototype) {
       const focus = sections[index].id;

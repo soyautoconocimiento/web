@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 80" fill="none" stroke="#a98244" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<!-- los cuatro gestos de TuconTu, trazados a mano: la trenza, la columna, el embarrilado y la espiral -->
+<g transform="translate(0 0)">
+  <!-- la trenza: tres hilos que se entrelazan -->
+  <path d="M6 14C22 30 30 58 40 66C50 58 58 30 74 14"/>
+  <path d="M6 40C22 46 30 30 40 40C50 50 58 34 74 40"/>
+  <path d="M6 66C22 50 30 22 40 14C50 22 58 50 74 66"/>
+</g>
+<g transform="translate(90 0)">
+  <!-- la columna central: el eje y el sostén -->
+  <path d="M40 6V74"/>
+  <circle cx="40" cy="40" r="7"/>
+</g>
+<g transform="translate(180 0)">
+  <!-- el embarrilado: el recorrido de la vida -->
+  <ellipse cx="40" cy="18" rx="20" ry="5"/>
+  <ellipse cx="40" cy="40" rx="20" ry="5"/>
+  <ellipse cx="40" cy="62" rx="20" ry="5"/>
+  <path d="M20 18V62M60 18V62"/>
+</g>
+<g transform="translate(270 0)">
+  <!-- la espiral: evolución y transformación; volver no es retroceder -->
+  <path d="M40 40a4 4 0 0 1 4-4a10 10 0 0 1 10 10a16 16 0 0 1-16 16a22 22 0 0 1-22-22a28 28 0 0 1 28-28"/>
+</g>
+</svg>
