@@ -45,9 +45,9 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
     // Terapia Floral vive en el Inicio: aquí no se repite
     { id: 'acompanamientos', n: 'Encuentros', n2: 'con sentido', l: 'Constelaciones, Tarot y Carta Astral', f: 'assets/tarjeta-consultas.jpg',
       items: S.services.filter(s => s.id !== S.hero).map(s => ({ id: s.id, n: s.title, l: s.format + ' · ' + s.duration, f: foto(s), abre: s })) },
-    { id: 'cursos', n: 'Cursos', n2: 'para aprender', l: 'Astrología y Tarot', f: 'assets/tarjeta-cursos.jpg',
+    { id: 'cursos', n: 'Cursos', n2: 'para explorar', l: 'Astrología y Tarot', f: 'assets/tarjeta-cursos.jpg',
       items: S.courses.map(s => ({ id: s.id, n: s.title, l: s.format + ' · ' + s.requirement, f: foto(s), abre: s })) },
-    { id: 'tucontu', n: 'TuconTu', n2: 'exprésate', pronto: false, l: 'Accesorios artesanales para el cabello', f: 'assets/tucontu/tarjeta-tucontu.jpg',
+    { id: 'tucontu', n: 'TuconTu', n2: 'sé tú', pronto: false, l: 'Accesorios artesanales para el cabello', f: 'assets/tucontu/tarjeta-tucontu.jpg',
       items: lineas.map(x => ({ id: x.id, n: x.nombre, l: x.largo + ' cm · ' + x.linea, f: x.fotos[0],
         abre: { id: 'tucontu-' + x.id, title: 'TuconTu ' + x.nombre, heroTitle: x.nombre, description: x.arquetipo + '\n' + x.valores.join(' · '),
           format: x.largo + ' cm', duration: x.linea, image: x.fotos[0], fotos: x.fotos.slice(1), foto: true, urlAgenda: null } })) },
