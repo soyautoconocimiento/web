@@ -7547,6 +7547,8 @@ main[style] > .eyebrow { font-size: 12px !important; }
 .cda-turnos{display:grid}
 .cda-turnos>span{grid-area:1/1;opacity:0;transition:opacity 1.2s ease}
 .cda-turnos>span.on{opacity:1}
+.cda-turnos .cda-firma{display:block;font-style:normal;font-size:.8em;opacity:.85;margin-top:.25em}
+.cda-turnos{cursor:pointer}
 @media (prefers-reduced-motion: reduce){ .cda-turnos>span{transition:none} }
 /* con una sola frase a la vez, el teléfono recupera su tamaño de lectura (Apple HIG: 17 pt el cuerpo) */
 @media (max-width:600px){ html body .cda-slide p.cda-turnos{font-size:16px !important;line-height:1.35 !important;max-width:64% !important} }

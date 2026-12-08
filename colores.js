@@ -61,9 +61,11 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
   // lo que dicen todas las tarjetas de una sección sube al título, una vez; si difieren, cada tarjeta guarda lo suyo
   T.forEach(t => { const ls = [...new Set(t.items.map(x => x.l))];
     if (t.items.length > 1 && ls.length === 1 && ls[0]) { t.d = ls[0]; t.items.forEach(x => x.l = ''); } });
+  // los textos de la bienvenida que se turnan: la bajada, la pregunta y la cita con su firma
+  const frases = [b.bajada, b.pregunta, b.cita && `“${b.cita}” <em class="cda-firma">${b.firma}</em>`].filter(Boolean);
   root.innerHTML = `<div class="cda-esc"><header class="cda-p cda-dest"><div class="cda-slide">
     <i class="cda-fondo"><img src="${b.foto}"${b.foto_chica ? ` srcset="${b.foto_chica} 900w, ${b.foto} 1600w" sizes="(max-width: 600px) 100vw, 1200px"` : ''} alt=""></i>
-    <small>${b.antetitulo}</small><h2>${b.titulo}</h2>${b.pregunta ? `<p class="cda-turnos"><span>${b.bajada}</span><span>${b.pregunta}</span></p>` : `<p>${b.bajada}</p>`}</div></header>
+    <small>${b.antetitulo}</small><h2>${b.titulo}</h2>${frases.length > 1 ? `<p class="cda-turnos">${frases.map(f => `<span>${f}</span>`).join('')}</p>` : `<p>${b.bajada}</p>`}</div></header>
   ${rama('Autoconocimiento', 31)}${rama('La Tienda', 70)}
   <button class="cda-p cda-historia" data-historia="1"><img src="assets/rama.svg" alt="">Historia</button>
   ${T.map(t => `<button class="cda-p cda-card${t.pronto ? ' pronto' : ''}" data-id="${t.id}"${t.pronto ? ' aria-disabled="true"' : ''} style="--f:url('${t.f}')"><img src="${t.f}" alt="">${t.pronto ? '<span class="cda-pronto" aria-hidden="true">Pronto</span>' : ''}<b>${t.n}${t.n2 ? `<em class="cda-n2"> ${t.n2}</em>` : ''}</b>${t.d ? `<small class="cda-dato">${t.d}</small>` : ''}</button>
@@ -72,9 +74,12 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
   // las dos frases de la bienvenida se turnan en el mismo lugar, con calma: así la bienvenida guarda alto para una
   // sola, también con el zoom de Safari. Ambas quedan para lectores de pantalla; se detiene mientras el puntero está encima
   const turnos = root.querySelector('.cda-turnos');
+  // tocar el texto pasa al siguiente; también pasa solo cada 7 s
   if (turnos) { let k = 0, quieto = false; turnos.addEventListener('pointerenter', () => quieto = true); turnos.addEventListener('pointerleave', () => quieto = false);
     turnos.children[0].classList.add('on');
-    setInterval(() => { if (quieto || document.hidden || foco) return; turnos.children[k].classList.remove('on'); k = 1 - k; turnos.children[k].classList.add('on'); }, 7000); }
+    const pasa = () => { turnos.children[k].classList.remove('on'); k = (k + 1) % turnos.children.length; turnos.children[k].classList.add('on'); };
+    turnos.addEventListener('click', pasa);
+    setInterval(() => { if (quieto || document.hidden || foco) return; pasa(); }, 7000); }
   // ?abre=cursos&item=curso-tarot-2026 llega con esa tarjeta abierta (un QR, un enlace)
   const q = new URLSearchParams(location.search);
   coloca(T.some(t => t.id === q.get('abre') && !t.pronto) ? q.get('abre') : null, q.get('item'));
