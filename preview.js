@@ -339,6 +339,26 @@
     while (sections[index] && !hasSnap(sections[index])) index += direction;
     if (sections[index]) goToSection(index);
   }
+  // Snap scroll: one wheel or trackpad gesture moves one screen, so a small scroll never falls back to the screen above.
+  // Scrollable parts inside a screen (carousels, dialogs) keep their own scroll.
+  let lastWheelStep = 0;
+  function insideOwnScroller(node) {
+    for (let el = node; el && el !== stage; el = el.parentElement) {
+      const overflowY = getComputedStyle(el).overflowY;
+      if ((overflowY === 'auto' || overflowY === 'scroll') && el.scrollHeight > el.clientHeight) return true;
+    }
+    return false;
+  }
+  stage.addEventListener('wheel', event => {
+    if (layeredExperiencePrototype || menu.classList.contains('is-open')) return;
+    if (Math.abs(event.deltaY) < 4 || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    if (event.target instanceof Element && insideOwnScroller(event.target)) return;
+    event.preventDefault();
+    const now = performance.now();
+    if (now - lastWheelStep < 650) return;
+    lastWheelStep = now;
+    stepSection(Math.sign(event.deltaY));
+  }, { passive: false });
   previousPage.addEventListener('click', () => stepSection(-1));
   nextPage.addEventListener('click', () => stepSection(1));
   prototypeReturn.addEventListener('click', () => {
