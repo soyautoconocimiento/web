@@ -7599,3 +7599,26 @@ main[style] > .eyebrow { font-size: 12px !important; }
 .cda-pronto{position:absolute;inset:0;display:grid;place-items:center;font:italic 500 30px/1 'Cormorant Garamond',Cormorant,serif;letter-spacing:.06em;color:#8a6a35;pointer-events:none}
 .cda .cda-card.chica .cda-pronto{font-size:20px}
 @media (max-width:600px){ .cda-pronto{font-size:24px} .cda .cda-card.chica .cda-pronto{font-size:17px} }
+
+/* Desktop: the name Terapia Floral Evolutiva reads larger and more present on the cover. */
+@media (min-width:47.5rem){
+  body.editorial-preview #inicio .home-copy h1 { font-size: clamp(6rem,10.6vw,10.75rem); }
+  body.editorial-preview #inicio .home-lead { font-size: clamp(2.75rem,4.1vw,4.25rem); }
+}
+
+/* Desktop cover, margins: the name keeps air from the frame; the frame keeps its room; the arrow sits beside its label. */
+@media (min-width:47.5rem){
+  body.editorial-preview #inicio .home-copy h1 { font-size: clamp(5.25rem,9.4vw,9.5rem); }
+  body.editorial-preview #inicio .home-copy { padding-right: clamp(2rem,4vw,4.5rem); }
+  body.editorial-preview #inicio .arch-frame { height: min(60vh,34rem); }
+  body.editorial-preview #inicio .home-visual { padding-bottom: clamp(1.5rem,4vh,3rem); }
+  body.editorial-preview #inicio .home-more-mobile { flex-direction: row; align-items: center; gap: 0.5rem; }
+  body.editorial-preview #inicio .home-more-mobile svg { width: 1rem; height: 1rem; }
+  .dialog-image img { object-position: 84% center; }
+}
+
+/* Phones: the names of the two lower cards sit on a deeper ground of the canon's OLED-brown, so Hueso letters read. */
+@media (max-width:47.5rem){
+  .cda .cda-card[data-id="tucontu"]::after,
+  .cda .cda-card[data-id="gift"]::after { background: linear-gradient(transparent 30%, #2b1f1480 60%, #2b1f14d9); }
+}
