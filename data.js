@@ -39,7 +39,7 @@ const SITE_DATA = {
     },
     {
       id: "tarot",
-      regalo: "Regala una Lectura de Tarot: una hora para mirarse por dentro, con las cartas como espejo.",
+      regalo: "Regala una Lectura de Tarot: una hora para mirar hacia adentro, con un lenguaje simbólico y espiritual.",
       type: "service",
       title: "Lectura de Tarot",
       description: "Las cartas son imágenes que hablan de ti. Te acompaño a leerlas para mirarte por dentro y vivir con más conciencia y coherencia.",
@@ -50,7 +50,7 @@ const SITE_DATA = {
     },
     {
       id: "carta-astral",
-      regalo: "Regala una Carta Astral: una hora para leer su mapa natal y reconocer sus fortalezas.",
+      regalo: "Regala una Carta Astral: una hora para leer su mapa natal y reconocer tu camino personal.",
       type: "service",
       title: "Carta Astral",
       description: "Leemos juntos tu carta natal, en su lenguaje de símbolos, para reconocer tus fortalezas y tus desafíos. Si lo decides, después podemos profundizar con Flores de Bach.",
