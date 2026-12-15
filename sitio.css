@@ -7645,7 +7645,10 @@ main[style] > .eyebrow { font-size: 12px !important; }
 
 /* TuconTu: Historia y Manual, dos píldoras juntas, al centro entre las piezas y las tarjetas chicas */
 .cda .cda-historia { translate: calc(-100% - .4rem) -50%; }
-.cda .cda-ve-manual { translate: .4rem -50%; }
+.cda .cda-ve-manual { translate: .4rem -50%; border-color: #14283c; background: #14283c; color: #fffdf8; }
+.cda .cda-ve-manual:hover { background: #24405c; }
+/* que no se confundan: Historia, clara y con su rama, se siente; Manual, azul y con su hoja, se lee y se descarga, como Descargar PDF */
+.cda-ve-manual svg { width: 1.35rem; height: 1.35rem; margin: -.3rem 0; fill: none; stroke: #e3c78f; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 22rem) { .cda .cda-historia { letter-spacing: .12em; } }
 
 /* el manual de TuconTu: la misma lectura que Historia, hacia abajo; la barra de Descargar, siempre a la vista */

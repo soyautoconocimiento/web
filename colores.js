@@ -88,7 +88,7 @@ function arma([{ bienvenida: b }, { lineas, historia: h, manual: m }, alg]) {
     <small>${b.antetitulo}</small><h2>${b.titulo}</h2>${frases.length > 1 ? `<p class="cda-turnos">${frases.map(f => `<span>${f}</span>`).join('')}</p>` : `<p>${b.bajada}</p>`}</div></header>
   ${rama('Autoconocimiento', 31)}${rama('La Tienda', 70)}
   <button class="cda-p cda-historia" data-historia="1"><img src="assets/rama.svg" alt="">Historia</button>
-  <button class="cda-p cda-historia cda-ve-manual" data-manual="1"><img src="assets/rama.svg" alt="">Manual</button>
+  <button class="cda-p cda-historia cda-ve-manual" data-manual="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/><path d="M9 11.5h6M9 14.5h6M9 17.5h4"/></svg>Manual</button>
   ${T.map(t => `<button class="cda-p cda-card${t.pronto ? ' pronto' : ''}" data-id="${t.id}"${t.pronto ? ' aria-disabled="true"' : ''} style="--f:url('${t.f}')"><img src="${t.f}" alt="">${t.pronto ? '<span class="cda-pronto" aria-hidden="true">Pronto</span>' : ''}<b>${t.n}${t.n2 ? `<em class="cda-n2"> ${t.n2}</em>` : ''}</b>${t.d ? `<small class="cda-dato">${t.d}</small>` : ''}</button>
     <div class="cda-p cda-escena" data-escena="${t.id}">${t.items.map(x => `
       <button class="cda-item" data-item="${x.id}"><img src="${x.f}" alt=""><span class="cda-sello"><b>${x.n}</b>${x.l ? `<span>${x.l}</span>` : ''}</span></button>`).join('')}</div>`).join('')}</div>`;
