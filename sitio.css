@@ -7642,3 +7642,27 @@ main[style] > .eyebrow { font-size: 12px !important; }
     padding: 0.5rem 1.25rem 0.75rem;
   }
 }
+
+/* TuconTu: Historia y Manual, dos píldoras juntas, al centro entre las piezas y las tarjetas chicas */
+.cda .cda-historia { translate: calc(-100% - .4rem) -50%; }
+.cda .cda-ve-manual { translate: .4rem -50%; }
+@media (max-width: 22rem) { .cda .cda-historia { letter-spacing: .12em; } }
+
+/* el manual de TuconTu: la misma lectura que Historia, hacia abajo; la barra de Descargar, siempre a la vista */
+.cda-hojas { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
+.cda-hojas header { display: grid; gap: .8rem; max-width: 36rem; margin: 0 auto; padding: 3.5rem 1.5rem 2rem; text-align: center; }
+.cda-leer .cda-autora { font-size: .85em; color: #735626; }
+.cda-hojas figure { width: min(100% - 3rem, 52rem); margin: 0 auto 1.25rem; overflow: hidden; border-radius: .6rem; background: #fff; box-shadow: 0 .4rem 1.4rem #14283c1f; }
+.cda-hojas img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.cda-barra { flex: none; display: flex; justify-content: center; padding: .6rem 1rem max(.6rem, env(safe-area-inset-bottom)); border-top: 1px solid #a9824433; background: #fffdf8; }
+.cda-baja { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.75rem; border-radius: 999px; background: #14283c; color: #fffdf8; font: 400 1rem/1 Marcellus, Georgia, serif; letter-spacing: .08em; text-decoration: none; }
+.cda-baja:hover { background: #24405c; }
+.cda-baja:focus-visible { outline: 2px solid #a98244; outline-offset: 3px; }
+.cda-manual .cda-cerrar { z-index: 1; border-radius: 50%; background: #faf7f1e6; }
+/* en el teléfono la hoja va de borde a borde y sus márgenes en blanco quedan fuera: la letra se ve más grande */
+@media (max-width: 37.5rem) {
+  .cda-hojas figure { width: 100%; margin-bottom: .75rem; border-radius: 0; }
+  .cda-hojas img { width: 122%; max-width: none; margin-left: -12.8%; }
+}
+/* una hoja de cerca: letra de lectura en cualquier pantalla */
+.dc-zoom.hoja.cerca .dc-zoom-foto img { display: block; width: clamp(47rem, 110%, 70rem); margin: 0 auto; }

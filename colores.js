@@ -35,11 +35,31 @@ function historia(h) {
     const im = e.target.closest('.cda-galeria img'); if (im) { zImg.src = im.src; zImg.alt = im.alt; zoom.showModal(); } });
   leer.addEventListener('close', () => leer.querySelector('video').pause());
 }
+
+// el manual: la misma lectura, hacia abajo. Las páginas del PDF, una tras otra (en el teléfono, sin sus márgenes
+// blancos); tocada, una se ve de cerca, a la altura donde se tocó. Descargar queda siempre a la vista y baja el PDF
+const manual = document.body.appendChild(document.createElement('dialog'));
+manual.className = 'cda-leer cda-manual'; manual.setAttribute('aria-label', 'Manual de TuconTu');
+function hojas(m) {
+  manual.innerHTML = `<button class="cda-cerrar" aria-label="Cerrar">✕</button><div class="cda-hojas" tabindex="0">
+    <header><h2>${m.titulo}</h2><p class="cda-lema">${m.lema}</p><p>${m.intro}</p><p class="cda-autora">${m.firma}</p></header>
+    ${m.paginas.map((p, i) => `<figure><img src="${p.foto}" width="1600" height="2071" loading="lazy" alt="Página ${i + 1} de ${m.paginas.length}. ${p.dice}"></figure>`).join('')}</div>
+    <div class="cda-barra"><a class="cda-baja" href="${m.pdf}" download="${m.descarga}">Descargar PDF</a></div>`;
+  manual.addEventListener('click', async e => {
+    if (e.target.closest('.cda-cerrar')) return manual.close();
+    const im = e.target.closest('.cda-hojas img'); if (!im) return;
+    const r = im.getBoundingClientRect(), y = (e.clientY - r.top) / r.height;
+    zImg.src = im.src; zImg.alt = im.alt; zoom.classList.add('hoja', 'cerca'); zoom.showModal();
+    await zImg.decode().catch(() => {});
+    // a lo ancho, desde donde empieza la letra (el margen de la hoja es el 14 %): ninguna línea parte cortada
+    zCaja.scrollLeft = .12 * zCaja.scrollWidth; zCaja.scrollTop = y * zCaja.scrollHeight - zCaja.clientHeight / 2; });
+}
+const leeManual = () => { manual.showModal(); manual.querySelector('.cda-hojas').scrollTop = 0; };
 const lee = () => { leer.showModal(); leer.querySelector('.cda-pags').scrollLeft = 0; };
 
-function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
+function arma([{ bienvenida: b }, { lineas, historia: h, manual: m }, alg]) {
   A = alg;
-  historia(h);
+  historia(h); hojas(m);
   // cada tarjeta y lo que trae adentro; abre: lo que hace tocar un ítem
   T = [
     // Terapia Floral vive en el Inicio: aquí no se repite
@@ -68,6 +88,7 @@ function arma([{ bienvenida: b }, { lineas, historia: h }, alg]) {
     <small>${b.antetitulo}</small><h2>${b.titulo}</h2>${frases.length > 1 ? `<p class="cda-turnos">${frases.map(f => `<span>${f}</span>`).join('')}</p>` : `<p>${b.bajada}</p>`}</div></header>
   ${rama('Autoconocimiento', 31)}${rama('La Tienda', 70)}
   <button class="cda-p cda-historia" data-historia="1"><img src="assets/rama.svg" alt="">Historia</button>
+  <button class="cda-p cda-historia cda-ve-manual" data-manual="1"><img src="assets/rama.svg" alt="">Manual</button>
   ${T.map(t => `<button class="cda-p cda-card${t.pronto ? ' pronto' : ''}" data-id="${t.id}"${t.pronto ? ' aria-disabled="true"' : ''} style="--f:url('${t.f}')"><img src="${t.f}" alt="">${t.pronto ? '<span class="cda-pronto" aria-hidden="true">Pronto</span>' : ''}<b>${t.n}${t.n2 ? `<em class="cda-n2"> ${t.n2}</em>` : ''}</b>${t.d ? `<small class="cda-dato">${t.d}</small>` : ''}</button>
     <div class="cda-p cda-escena" data-escena="${t.id}">${t.items.map(x => `
       <button class="cda-item" data-item="${x.id}"><img src="${x.f}" alt=""><span class="cda-sello"><b>${x.n}</b>${x.l ? `<span>${x.l}</span>` : ''}</span></button>`).join('')}</div>`).join('')}</div>`;
@@ -105,16 +126,17 @@ function pon(f, item) {
 }
 function coloca(f, item) {
   foco = f; root.classList.toggle('abierta', !!f); root.dataset.foco = f || '';
-  root.querySelector('.cda-historia').inert = f !== 'tucontu';
-  // Historia vive bajo las piezas de TuconTu, al centro del aire entre ellas y las tarjetas chicas: se mide al abrir
+  const hist = [...root.querySelectorAll('.cda-historia')];
+  hist.forEach(h => h.inert = f !== 'tucontu');
+  // Historia y Manual viven bajo las piezas de TuconTu, al centro del aire entre ellas y las tarjetas chicas: se mide al abrir
   // no aparece hasta estar en su lugar: se mide, se pone ahí sin viajar y recién entonces aparece, suave
-  const hist = root.querySelector('.cda-historia'); hist.classList.remove('colocada');
+  hist.forEach(h => h.classList.remove('colocada'));
   if (f === 'tucontu') requestAnimationFrame(() => setTimeout(() => {
-    const h = hist, base = h.offsetParent.getBoundingClientRect();   // su caja de referencia
+    const base = hist[0].offsetParent.getBoundingClientRect();   // su caja de referencia
     const bajo = Math.max(...[...root.querySelectorAll('[data-escena="tucontu"] .cda-item')].map(x => x.getBoundingClientRect().bottom));
     const chicas = Math.min(...[...root.querySelectorAll('.cda-card.chica')].map(x => x.getBoundingClientRect().top));
-    h.style.transition = 'none'; h.style.top = ((bajo + chicas) / 2 - base.top) + 'px'; h.offsetWidth;
-    h.style.transition = ''; h.classList.add('colocada'); }, 650));
+    hist.forEach(h => { h.style.transition = 'none'; h.style.top = ((bajo + chicas) / 2 - base.top) + 'px'; h.offsetWidth;
+      h.style.transition = ''; h.classList.add('colocada'); }); }, 650));
   const otros = T.map(t => t.id).filter(i => i !== f);
   root.querySelectorAll('.cda-card').forEach(c => { const i = c.dataset.id;
     const r = !f ? reposo[i] : i === f ? [0, 0, 100, 9] : [83, otros.indexOf(i) * 33.8, 32.4, 17];
@@ -132,6 +154,7 @@ function coloca(f, item) {
 root.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.historia) lee();
+  else if (b.dataset.manual) leeManual();
   else if (b.dataset.abre) pon(b.dataset.abre, b.dataset.item);
   else if (b.classList.contains('pronto')) return;   // una sección que aún no abre: su cortina dice Pronto
   else if (b.dataset.id) pon(foco === b.dataset.id ? null : b.dataset.id);
@@ -158,7 +181,7 @@ zoom.querySelector('button').addEventListener('click', () => zoom.close());
 zImg.addEventListener('click', e => { const r = zImg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
   if (!zoom.classList.toggle('cerca')) return;
   zCaja.scrollLeft = x * zCaja.scrollWidth - zCaja.clientWidth / 2; zCaja.scrollTop = y * zCaja.scrollHeight - zCaja.clientHeight / 2; });
-zoom.addEventListener('close', () => zoom.classList.remove('cerca'));
+zoom.addEventListener('close', () => zoom.classList.remove('cerca', 'hoja'));
 // sus fotos: una por vista, en un marco cuadrado, se deslizan; los puntos, debajo
 function fotos(p) {
   const d = caja.closest('dialog'), sitio = d.querySelector('.dialog-image'), fs = p.fotos.length ? p.fotos : [p.image];
