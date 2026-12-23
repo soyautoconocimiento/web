@@ -2,6 +2,518 @@
   "_instrucciones": "Entradas del blog (modo lectura). Sin entradas, el botón Blog no se muestra. Las 3 muestras de noviembre de 2026 están en git. Cada entrada: id, titulo, tema, minutos, resumen, texto (lista de párrafos), imagen (opcional).",
   "entradas": [
     {
+      "id": "reflexion-sobre-la-luna-llena-en-capricornio",
+      "titulo": "Reflexión sobre la Luna Llena en Capricornio",
+      "fecha": "2026-12-18",
+      "tipo": "Reflexión",
+      "tema": "Astrología",
+      "minutos": 1,
+      "resumen": "Una invitación a recordar los sueños del año pasado y celebrar los primeros brotes de trabajo con dedicación bajo la energía de Capricornio.",
+      "bloques": [
+        {
+          "tipo": "p",
+          "texto": "Hola!!! Como están?... esta heladito hoy… invernado, invernado ❄️sosteniendo la humedad y oscuridad de la tierra para dar vida a nuevas semillas luego en primavera …"
+        },
+        {
+          "tipo": "p",
+          "texto": "Mañana será luna llena en capricornio... Hagamos el ejercicio de recordar en que estábamos en diciembre pasado….que estábamos despidiendo del año 24 y cuales eran nuestros sueños e intenciones para este 2025.. han pasado seis meses y estamos listas para recibir las primeras cosechas. Hay algo que ya maduro en nosotras (eso es Capricornio) algo está listo para llevarlo a un siguiente nivel de crecimiento. Esta Luna llena nos impulsa a ser responsables y comprometernos a trabajar por lo que deseamos y también nos impulsa a cerrar por fuera aquello que habiendo puesto todos nuestros esfuerzos no llegó a crecer ni a madurar."
+        },
+        {
+          "tipo": "p",
+          "texto": "Celebremos los primeros brotes del trabajo que hemos hecho y tomemos un respiro para volver a enfocarnos. Cuando decidimos con el corazón lo que deseamos, tenemos que poner dedicación, constancia y trabajo"
+        },
+        {
+          "tipo": "p",
+          "texto": "solo ahí es cuando capricornio sale a nuestro encuentro y nos apoya con estructuras internas que nos sostienen amorosamente."
+        },
+        {
+          "tipo": "p",
+          "texto": "Feliz luna llena."
+        },
+        {
+          "tipo": "p",
+          "texto": "Cariños"
+        },
+        {
+          "tipo": "p",
+          "texto": "Marcela 🌹"
+        }
+      ],
+      "cta": {
+        "texto": "Ver acompañamientos",
+        "destino": "#acompanamientos"
+      },
+      "imagen": "assets/blog/reflexion-sobre-la-luna-llena-en-capricornio-1.jpeg"
+    },
+    {
+      "id": "regalo-de-runas-y-ritual-de-luna-llena",
+      "titulo": "Regalo de Runas y Ritual de Luna Llena",
+      "fecha": "2026-12-18",
+      "tipo": "Nota",
+      "tema": "Runas",
+      "minutos": 1,
+      "resumen": "La autora comparte la recepción de runas y ofrece un espacio para que las seguidoras soliciten una lectura sobre un tema específico.",
+      "bloques": [
+        {
+          "tipo": "p",
+          "texto": "Hola!! Muy buenas tardes!!! Como están?"
+        },
+        {
+          "tipo": "p",
+          "texto": "Quiero compartirles que en días de luna llena recibí un regalo muy significativo y especial que me tiene muy feliz."
+        },
+        {
+          "tipo": "p",
+          "texto": "Son runas, un sueño hecho realidad por una persona a quien aprecio y respeto muchoooo, un Capricornio de tomo y lomo ☺️. Él las hizo para mí y hoy se convierten en mis nuevas compañeras en el camino personal y que también estarán al servicio."
+        },
+        {
+          "tipo": "p",
+          "texto": "Hoy tendré un momento ritual personal para iniciarlas y quiero  compartirlo con ustedes, por eso quiero invitarlas para quien lo sienta, que me envíe un número del 1 al 24 y un tema (trabajo, pareja, salud, etc) del que quisieran recibir un mensaje. Pueden hacerlo acá al grupo o también de manera directa a mi, como lo sientan mejor cada una."
+        },
+        {
+          "tipo": "p",
+          "texto": "Les enviaré como respuesta un mensaje para esta luna llena en Capricornio ♑️."
+        },
+        {
+          "tipo": "p",
+          "texto": "Me quedo atenta 😘🌹"
+        }
+      ],
+      "cta": {
+        "texto": "Ver acompañamientos",
+        "destino": "#acompanamientos"
+      },
+      "imagen": "assets/blog/regalo-de-runas-y-ritual-de-luna-llena-1.jpeg"
+    },
+    {
+      "id": "luna-nueva-en-leo-reconociendo-nuestras-coronas",
+      "titulo": "Luna Nueva en Leo: Reconociendo nuestras coronas",
+      "fecha": "2026-12-18",
+      "tipo": "Reflexión",
+      "tema": "Astrología",
+      "minutos": 2,
+      "resumen": "Un ejercicio para reconocer la soberanía y el valor de las mujeres, sanando heridas transgeneracionales y reconociendo a la madre.",
+      "bloques": [
+        {
+          "tipo": "p",
+          "texto": "Hola cómo están ? Se aproxima la luna nueva, el próximo jueves y viernes serán días para sembrar nuevas intenciones (frutos y cosecha que tendremos en seis meses más, en enero 2026)."
+        },
+        {
+          "tipo": "p",
+          "texto": "Esta Luna en la energía de Leo ♌️ nos invita a tomar nuestras coronas y hacerlas  brillar. ¿Y como la hacemos brillar? La única forma para que brille es que seamos quienes somos, sintiéndonos únicas e irrepetibles, sintiéndonos “Reales”, de realeza (reinas del propio reino) y de ser genuinas y verdaderas.  Tomando la creatividad y el arte como el vehículo que moviliza nuestro brillo personal."
+        },
+        {
+          "tipo": "p",
+          "texto": "En estos días me ha tocado mucho ver y reflexionar sobre la capacidad que tenemos las mujeres de mirarnos entre nosotras y reconocernos reinas todas. Y también he mirando desde lo transgeneracional que aún hay heridas que se actualizan en nuestros presentes  causándonos dolor en nuestras relaciones con lo femenino y con las mujeres con quienes caminamos,"
+        },
+        {
+          "tipo": "p",
+          "texto": "por esto siento que en esta poderosa luna nueva estamos siendo invitadas a no solo mirar nuestras coronas, sino que también a reconocer las coronas de las mujeres con quienes vamos en el camino, comenzando por mamá…."
+        },
+        {
+          "tipo": "p",
+          "texto": "Les sugiero hacer este ejercicio individual de aquí al jueves."
+        },
+        {
+          "tipo": "p",
+          "texto": "Visualizar a una mujer, a una amiga, compañera, vecina o familiar con quien sientan hoy que no terminan de estar en paz, que hay algo todavía en la relación con ella que no les da tranquilidad."
+        },
+        {
+          "tipo": "p",
+          "texto": "Luego que tienen la imagen de ella imaginar una corona sobre su cabeza."
+        },
+        {
+          "tipo": "p",
+          "texto": "Para finalizar mirándola a los ojos decirle esto (si es en voz alta mejor)."
+        },
+        {
+          "tipo": "p",
+          "texto": "“Hoy te veo y reconozco la reina que eres.”"
+        },
+        {
+          "tipo": "p",
+          "texto": "“Hoy te veo y me veo como las reinas que somos. 👸👸🌹(repetir tres veces)."
+        },
+        {
+          "tipo": "p",
+          "texto": "Es necesario y urgente en este tiempo que nos limpiemos de viejas memorias que causaron dolor a las que estuvieron antes, como el resentimiento, la rivalidad, la competencia, falta de amor finalmente. Porque se nos aparecen como fantasmas en nuestras relaciones."
+        },
+        {
+          "tipo": "p",
+          "texto": "Con esto estaremos listas para plantar una nueva semilla de soberanía y amor propio (eso es Leo)."
+        },
+        {
+          "tipo": "p",
+          "texto": "Cariños"
+        },
+        {
+          "tipo": "p",
+          "texto": "Marcela 🌹"
+        }
+      ],
+      "cta": {
+        "texto": "Ver acompañamientos",
+        "destino": "#acompanamientos"
+      },
+      "imagen": "assets/blog/luna-nueva-en-leo-reconociendo-nuestras-coronas-1.jpeg"
+    },
+    {
+      "id": "un-encuentro-intimo-con-la-corona-de-mama",
+      "titulo": "Un encuentro íntimo con la corona de mamá",
+      "fecha": "2026-12-18",
+      "tipo": "Reflexión",
+      "tema": "Constelación Familiar",
+      "minutos": 1,
+      "resumen": "Una experiencia personal donde la autora siente que su madre le devuelve su corona a través de un objeto cotidiano.",
+      "bloques": [
+        {
+          "tipo": "p",
+          "texto": "Muy buenos días!!!"
+        },
+        {
+          "tipo": "p",
+          "texto": "A propósito de Luna nueva y los nuevos inicios que nos invitan a  tomar nuestro brillo y creatividad personal .. Quiero compartirles algo personal."
+        },
+        {
+          "tipo": "p",
+          "texto": "Hoy en la mañana desperté y al poner el pie en el piso, me pinché con algo, lo recojo y era este pinche, el de la imagen (no se como llegó ahí). Bueno que hace especial que les comparta esto?, es que este pinche lo he tenido muchas veces en mis manos, desde que mi mamá me lo regalo para un día de la madre (hace muchos años atrás)."
+        },
+        {
+          "tipo": "p",
+          "texto": "Y solo hoy lo observo y veo que su forma es de una corona 👑 .. entonces tuve un momento muy especial e íntimo con ella, conmigo, sintiendo que es mi mamá (su alma en otro plano) devolviéndome mi corona (recuerdan el ejercicio que compartimos la semana pasada ?).. Hoy escuche el susurro de mi mamá diciéndome, veo tu corona y veo la mla”. 🥺💜 Sanando."
+        },
+        {
+          "tipo": "p",
+          "texto": "Que tengamos un gran domingo, cada vez más conscientes y felices. 🌑♌️👸🌹"
+        }
+      ],
+      "cta": {
+        "texto": "Ver acompañamientos",
+        "destino": "#acompanamientos"
+      },
+      "imagen": "assets/blog/un-encuentro-intimo-con-la-corona-de-mama-1.jpeg"
+    },
+    {
+      "id": "luna-llena-en-acuario-y-ho-oponopono",
+      "titulo": "Luna Llena en Acuario y Ho'oponopono",
+      "fecha": "2026-12-18",
+      "tipo": "Nota",
+      "tema": "Astrología",
+      "minutos": 1,
+      "resumen": "Invitación a un encuentro virtual para hablar sobre la mente universal y la herramienta de auto sanación Ho'oponopono.",
+      "bloques": [
+        {
+          "tipo": "p",
+          "texto": "Hola!! Muy buenos días!!"
+        },
+        {
+          "tipo": "p",
+          "texto": "Como están ?…"
+        },
+        {
+          "tipo": "p",
+          "texto": "Ya vamos caminado hacia una nueva luna llena (el sábado 9) será la energía de acuario ♒️, tiempo para mirar la mente humana versus la mente universal, que tan atrapadas estamos aún en viejos pensamientos y creencias limitantes y cuanto más podemos avanzar conscientemente a la conexión con la gran  Mente, con la Fuente?. Que tan libre estamos siendo hoy respecto a lo que pensamos o que tan teñidos están aún nuestros pensamientos de viejas historias familiares y/o sociales?."
+        },
+        {
+          "tipo": "p",
+          "texto": "En nombre de @Silvita y el mío queremos invitarlas para el próximo jueves a circular compartiendo la vida… a las 20:30 hrs."
+        },
+        {
+          "tipo": "p",
+          "texto": "Me encantaría también en esa oportunidad poder compartirles un tema que he venido mirando en este tiempo, se trata de una herramienta de auto sanacion (la invitación es a conversar de H’ oponopono). Espero puedan participar.."
+        },
+        {
+          "tipo": "p",
+          "texto": "Las esperamos!"
+        },
+        {
+          "tipo": "p",
+          "texto": "Que tengan un fin de semana bonito!!🫶🌹"
+        }
+      ],
+      "cta": {
+        "texto": "Ver acompañamientos",
+        "destino": "#acompanamientos"
+      },
+      "imagen": "assets/blog/luna-llena-en-acuario-y-ho-oponopono-1.jpeg"
+    },
+    {
+      "id": "la-metafora-de-la-ortiga-y-la-auto-defensa",
+      "titulo": "La metáfora de la ortiga y la auto defensa",
+      "fecha": "2026-12-18",
+      "tipo": "Reflexión",
+      "tema": "Terapia Floral",
+      "minutos": 1,
+      "resumen": "Reflexión sobre cómo reaccionamos defensivamente ante las heridas y una invitación a usar herramientas energéticas para desactivar este patrón.",
+      "bloques": [
+        {
+          "tipo": "p",
+          "texto": "Hola!! Buenos días! Como están ?"
+        },
+        {
+          "tipo": "p",
+          "texto": "Hoy en la mañana miraba la ortiga y pensaba… cuantas veces somos ortiga?.."
+        },
+        {
+          "tipo": "p",
+          "texto": "Estaba regando y al rosarla me picó…(recuerdan cuando niñas en el campo nos pasaba, quedar hasta con ronchas por la ortiga?)…"
+        },
+        {
+          "tipo": "p",
+          "texto": "Pensaba que somos ortigas cada vez que reaccionamos en defensa por sentirnos atacadas o heridas (es un mecanismo de defensa instalado en nuestra biología más instintiva).. muchas de las veces en nuestro quehaceres nos volvemos ortigas y andamos por la vida defendiéndonos y seguro que muchas de estas defensas no tienen razón de ser, una de las razones puede ser porque el patrón de ortiga está tan arraigado que actuamos no más y nos convertimos en ortigas…(causando picor y hasta ronchas en otras personas)…."
+        },
+        {
+          "tipo": "p",
+          "texto": "Para las que puedan mañana nos juntaremos a compartir la vida y aprovecharemos para hablar de una de las herramientas energéticas que nos ayuda a desactivar el patrón de auto defensa, que a veces nos convierte en  ortigas y nos deja ancladas en reacciones emocionales"
+        }
+      ],
+      "cta": {
+        "texto": "Conocer Terapia Floral",
+        "destino": "#inicio"
+      },
+      "imagen": "assets/blog/la-metafora-de-la-ortiga-y-la-auto-defensa-1.jpeg"
+    },
+    {
+      "id": "el-proposito-del-alma-y-el-amor-de-papa",
+      "titulo": "El propósito del alma y el amor de papá",
+      "fecha": "2026-12-18",
+      "tipo": "Poema",
+      "tema": "Constelación Familiar",
+      "minutos": 1,
+      "resumen": "Un mensaje emotivo sobre el compromiso del alma con la vida y el amor eterno que une a un hijo con su padre.",
+      "bloques": [
+        {
+          "tipo": "p",
+          "texto": "Hola!!! Buenos días!!!      Ayer recibí este mensaje y sentí que era para todas.            “…Cuando llegaste a la vida yo estaba intentando comprender la mía... sin embargo y sin compréndelo aún ya era el tiempo de cumplir el compromiso que había pactado  con tu alma."
+        },
+        {
+          "tipo": "p",
+          "texto": "Tu alma quería y necesitaba crecer y desarrollarse en su máximo potencial y Dios me eligió a mí para entregarte toda mi humanidad, toda mi imperfección, todas mi carencias y debilidades que ayudarían a cumplir tu propósito. “Sin oscuridad no hay luz”, sin crisis y dolor no hay transformación. Y sin comprenderlo dije sí. Porque en el fondo de mi corazón sentía que te amaba profundamente. Había llegado el momento que salieras del castillo y fueras a la vida. Naciste!!! Y mi vida cambió."
+        },
+        {
+          "tipo": "p",
+          "texto": "Que este viento de hoy se lleve todas las tristezas por todo lo que esperaste y no pude entregarte y que solo perduré para siempre en tu corazón el amor eterno que me une a ti. Siempre serás mi guaguita 👶"
+        },
+        {
+          "tipo": "p",
+          "texto": "Te ama papá."
+        },
+        {
+          "tipo": "p",
+          "texto": "(el amor siempre nos hace grandes). 👩🌹"
+        }
+      ],
+      "cta": {
+        "texto": "Ver acompañamientos",
+        "destino": "#acompanamientos"
+      },
+      "imagen": "assets/blog/el-proposito-del-alma-y-el-amor-de-papa-1.jpeg"
+    },
+    {
+      "id": "eclipse-en-piscis-conectar-con-la-fuerza-de-la-vida",
+      "titulo": "Eclipse en Piscis: Conectar con la Fuerza de la Vida",
+      "fecha": "2026-12-18",
+      "tipo": "Reflexión",
+      "tema": "Astrología",
+      "minutos": 2,
+      "resumen": "Preparación para el eclipse en Piscis, invitando a soltar lo que ya no encaja y conectar con la fuerza de la vida por encima del ego.",
+      "bloques": [
+        {
+          "tipo": "p",
+          "texto": "Hola!!’ Como están ?… estamos cerca de la próxima luna llena, será en la energía de Piscis. Además esta luna será muy especial porque tendrá un eclipse… estos eventos nos remueven interiormente, por eso siempre es bueno saber y conocer de ellos. En Piscis sí o sí se tratará de movimientos de cierres. Hemos dado la vuelta al zodiaco una vez más y estamos listas para subir un nivel más de conciencia de nosotras mismas…aprovechemos esta luna llena para hacer ritos de cierres, hacer movimientos energéticos conscientes para dejar atrás lo que ya no queremos en nuestras vidas (sobretodo si tiene que ver con actitudes, acciones, pensamientos que ya cumplieron su momento)."
+        },
+        {
+          "tipo": "p",
+          "texto": "Les compartiré un texto que recibí, que resume lo que trae esta lunita llena. 🌹"
+        },
+        {
+          "tipo": "img",
+          "src": "assets/blog/eclipse-en-piscis-conectar-con-la-fuerza-de-la-vida-2.jpeg",
+          "alt": ""
+        },
+        {
+          "tipo": "p",
+          "texto": "Hola, buenos días !!"
+        },
+        {
+          "tipo": "p",
+          "texto": "Como están ? Como están sintiendo la cercanía del eclipse ? Tal vez a nivel interior sientan que una parte de ustedes, ya sean trabajos, familia, amigas, emociones, pensamientos ya no están calzando con la realidad y es hora de soltarlos (aunque cueste ..) y por otro lado tal vez estén sintiendo que hay una sutil, aún, energía que quiere entrar e instalarse en ustedes, puede ser en formas de nuevas relaciones, nuevas maneras de percibir la vida, nuevos pensamientos, emociones etc. Estamos hace rato ya en un tiempo bisagra entre lo viejo y lo nuevo que está por llegar. Si estamos acá juntas (aún después de varios años ) es porque estamos compartiendo la misma ruta de cambio.. y ya estamos listas para dar el salto. Recordar que siempre  estamos a un pensamiento para hacerlo."
+        },
+        {
+          "tipo": "p",
+          "texto": "Estos días de luna llena y eclipso son propicios para conectar siento con la FUERZA DE LA VIDA, no con las de nuestro pequeño ego “yo puedo hacerlo sola”, “yo puedo..”"
+        }
+      ],
+      "cta": {
+        "texto": "Ver acompañamientos",
+        "destino": "#acompanamientos"
+      },
+      "imagen": "assets/blog/eclipse-en-piscis-conectar-con-la-fuerza-de-la-vida-1.jpeg"
+    },
+    {
+      "id": "luna-llena-en-aries-cerrar-para-avanzar",
+      "titulo": "Luna Llena en Aries: Cerrar para avanzar",
+      "fecha": "2026-12-18",
+      "tipo": "Reflexión",
+      "tema": "Astrología",
+      "minutos": 2,
+      "resumen": "Guía para identificar la inercia, la cobardía, la inseguridad y la rabia durante la luna llena en Aries para cerrar ciclos.",
+      "bloques": [
+        {
+          "tipo": "p",
+          "texto": "Hola!! Muy Buenos días !!"
+        },
+        {
+          "tipo": "p",
+          "texto": "Como están ?,"
+        },
+        {
+          "tipo": "p",
+          "texto": "Mañana 7 de octubre será luna llena en la energía de Aries ♈️."
+        },
+        {
+          "tipo": "p",
+          "texto": "A nivel energético está luna será re importante para cerrar viejos temas que hemos trabajado. Las lunas llenas son momentos de cerrar, para terminar temas y pasar a un siguiente nivel. Aries es un signo de inicio y en luna llena esta energía nos invita a mirar aquellos aspectos de baja frecuencia para llevarlos a una vibración más alta.. cuáles son estos temas de Aries?.♈️"
+        },
+        {
+          "tipo": "p",
+          "texto": "- [ ] La inercia, has caído en una monotonía que te impide moverte y tomar iniciativa a ir por lo que deseas?. Cuál es tu deseo hoy, que te mueve, dónde estás dispuesta a poner toda tu energía y esfuerzo?. Aries en su vibración más alta es movimiento, impulso, energía creativa."
+        },
+        {
+          "tipo": "p",
+          "texto": "- [ ] La cobardía, te estás atreviendo a hacer y a decir lo que sientes?. Qué es aquello que hoy temes y que no te deja expresar genuinamente, a qué le temes?. Aries es valiente, va de frente por por la vida (como el carnero, su símbolo)."
+        },
+        {
+          "tipo": "p",
+          "texto": "- [ ] La inseguridad personal, te reconoces y amas incondicionalmente, te estás sintiendo poderosa interiormente?. Si no es así que es aquello que todavía duele que no te hace confiar en ti y en la vida?. Aries es auto afirmación, la energía del Yo Soy, que nos da fuerza y poder personal."
+        },
+        {
+          "tipo": "p",
+          "texto": "- [ ] La rabia, cuáles son esos temas por los que aún sientes rabia, porque la niña interior aún está enojada?, tuviste que hacer cosas que no querías solo por complacer a otros (especialmente a la familia, al papá ), estudiar, trabajar y/o comportarte de alguna manera determinada sin quererlo. Aries estudiar pura energía que no se deja doblegar y sabe poner límites sanos que la protegen de las influencias externas."
+        },
+        {
+          "tipo": "p",
+          "texto": "En alguna parte de nosotras todas tenemos a Aries.. deseo que esta luna llene nos posibilite mirar estos aspectos dentro de nosotras mismas. ♈️ 🔥"
+        },
+        {
+          "tipo": "p",
+          "texto": "Cariños"
+        },
+        {
+          "tipo": "p",
+          "texto": "Marcela🌹"
+        }
+      ],
+      "cta": {
+        "texto": "Ver acompañamientos",
+        "destino": "#acompanamientos"
+      },
+      "imagen": "assets/blog/luna-llena-en-aries-cerrar-para-avanzar-1.jpeg"
+    },
+    {
+      "id": "luna-nueva-en-escorpio-el-camino-de-la-profundidad",
+      "titulo": "Luna Nueva en Escorpio: El camino de la profundidad",
+      "fecha": "2026-12-18",
+      "tipo": "Reflexión",
+      "tema": "Astrología",
+      "minutos": 2,
+      "resumen": "Invitación a entrar en las aguas profundas de Escorpio para confrontar miedos inconscientes y transformarse.",
+      "bloques": [
+        {
+          "tipo": "img",
+          "src": "assets/blog/luna-nueva-en-escorpio-el-camino-de-la-profundidad-2.jpeg",
+          "alt": ""
+        },
+        {
+          "tipo": "p",
+          "texto": "Buenos días a todas!!"
+        },
+        {
+          "tipo": "p",
+          "texto": "Como están?"
+        },
+        {
+          "tipo": "p",
+          "texto": "Hoy será luna nueva 🌑 en la energía de escorpión 🦂.. esta energía es solo para valientes!!, valientes que se conocen y se atreven a ir más profundamente hacia ellas mimas. Escorpio quiere que nos transformemos y esto solo se consigue enfrentando aquello que más tememos y nos duele (mirar de frente nuestros miedos y heridas) .. La auto transformación nos hace fuertes y activa nuestro poder personal, pero solo es posible cuando nos atrevemos a conocer nuestras luces y nuestras sombras y nos atrevemos y somos valientes para vivir en coherencia con ellas. Escorpio a veces duele, si, cuando nos pincha, pero es para sacarnos del letargo de una vida plana y sin intensidad. Hoy elevamos el rezo al cielo (sembremos la semilla de aquello que queremos cosechar en seis meses más). Sembremos el deseo de auto conocernos cada vez más con valentía. 🦂"
+        },
+        {
+          "tipo": "img",
+          "src": "assets/blog/luna-nueva-en-escorpio-el-camino-de-la-profundidad-3.jpeg",
+          "alt": ""
+        },
+        {
+          "tipo": "p",
+          "texto": "Con la luna nueva en escorpión recién pasada iniciamos la era (los 28 días) de la energía de agua de escorpio. Cada mes tenemos la posibilidad de tomar las energías disponibles para avanzar en el camino personal evolutivo."
+        },
+        {
+          "tipo": "p",
+          "texto": "Escorpión, energía de profundidad, pasión, misterio y de silencio sagrado este mes nos invita a adentrarnos en las aguas profundas y pantanosas de escorpio, para tomar contacto con esos aspectos de nosotras mismas que no muchas veces miramos de frente y más aún muchas más veces los proyectamos en otros ( aquí un tips de mujeres grandes, pasa que en nuestras parejas siempre veremos reflejado aquello que no aceptamos en nosotras mismas, solo para valientes has una lista de aquello que no te gusta hoy de tu pareja y mira aquello en ti… son tuyos?….)."
+        },
+        {
+          "tipo": "p",
+          "texto": "La energía de escorpio nos confronta con los miedos más inconscientes, este mes nos invita a míralos y a ponerles nombre, a que le temes hoy?…"
+        }
+      ],
+      "cta": {
+        "texto": "Ver acompañamientos",
+        "destino": "#acompanamientos"
+      },
+      "imagen": "assets/blog/luna-nueva-en-escorpio-el-camino-de-la-profundidad-1.jpeg"
+    },
+    {
+      "id": "luna-llena-en-tauro-el-arte-de-gozar",
+      "titulo": "Luna Llena en Tauro: El arte de gozar",
+      "fecha": "2026-12-18",
+      "tipo": "Reflexión",
+      "tema": "Astrología",
+      "minutos": 1,
+      "resumen": "Invitación a un encuentro virtual para activar la energía de Tauro, enfocándose en el disfrute, la abundancia y el merecimiento.",
+      "bloques": [
+        {
+          "tipo": "img",
+          "src": "assets/blog/luna-llena-en-tauro-el-arte-de-gozar-2.jpeg",
+          "alt": ""
+        },
+        {
+          "tipo": "p",
+          "texto": "Hola!!! Muy buenas tardes a a todas!!"
+        },
+        {
+          "tipo": "p",
+          "texto": "Cómo están?"
+        },
+        {
+          "tipo": "p",
+          "texto": "Esta semana tenemos luna llena en la energía de Tauro ♉️, esta energía nos invita a mirarnos y ver qué tan gozadoras estamos siendo en la vida y con nosotras mismas. Que tanto nos estamos permitiendo disfrutar y sentirnos merecedoras de todo lo que la vida tiene para nosotras. Esta luna llena es muy bonita y llena de posibilidades para mirar y reflexionar sobre estos temas y proponernos cerrar ciclos de escasez de todo tipo. Es tiempo de activar la Venus que habita en nosotras y co crear la realidad que deseamos."
+        },
+        {
+          "tipo": "p",
+          "texto": "Este jueves 6, las invito para que nos reunamos de manera virtual y juntas activemos esta energía en nosotras. Les sugiero que tengan para el encuentro, algún símbolo, objeto, imagen que para ustedes represente disfrute, goce, abundancia y prosperidad."
+        },
+        {
+          "tipo": "p",
+          "texto": "También podrían tener algo que le guste y disfruten comer, por ejemplo chocolate, fruta, vinito, etc. algo rico para ustedes."
+        },
+        {
+          "tipo": "p",
+          "texto": "Para las que puedan el jueves las espero a las 20:00 hrs."
+        },
+        {
+          "tipo": "p",
+          "texto": "Cariños"
+        },
+        {
+          "tipo": "p",
+          "texto": "Marcela 🌹"
+        }
+      ],
+      "cta": {
+        "texto": "Ver acompañamientos",
+        "destino": "#acompanamientos"
+      },
+      "imagen": "assets/blog/luna-llena-en-tauro-el-arte-de-gozar-1.jpeg"
+    },
+    {
       "id": "tucontu-origen",
       "titulo": "TuconTu: un accesorio que guarda una historia",
       "tema": "TuconTu",

@@ -7669,3 +7669,376 @@ main[style] > .eyebrow { font-size: 12px !important; }
 }
 /* una hoja de cerca: letra de lectura en cualquier pantalla */
 .dc-zoom.hoja.cerca .dc-zoom-foto img { display: block; width: clamp(47rem, 110%, 70rem); margin: 0 auto; }
+
+/* ══ blog stage 1 ══ */
+/* K081: ícono con palabra en escritorio y móvil; unidades relativas (design.md) */
+html body.editorial-preview .site-header .blog-open {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .25rem .55rem;
+  font-family: 'Marcellus', Georgia, serif;
+  font-size: clamp(.75rem, .75vw + .125rem, .875rem);
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+html body.editorial-preview .site-header .blog-open[hidden] { display: none; }
+html body.editorial-preview .site-header .blog-open svg,
+html body.editorial-preview .site-header .blog-open img { width: 1.125rem; height: 1.125rem; flex: none; }
+/* tablet 47.5625rem–70rem: Blog y Menú agrupados a la derecha sin separar la marca */
+@media (min-width: 47.5625rem) and (max-width: 70rem) {
+  html body.editorial-preview .site-header .blog-open { order: 3; margin-left: auto; }
+  html body.editorial-preview .site-header .menu-toggle { order: 4; margin-left: 0; }
+}
+/* escritorio: barra inferior del blog permanece oculta */
+.lectura-barra { display: none; }
+.lectura-cuerpo { max-width: none; }
+.lectura-cuerpo > * { max-width: 40rem; margin-inline: auto; }
+/* móvil (<= 47.5rem): Blog vive limpio en el header junto a la marca y ☰; cero footer en el sitio.
+   Al abrir el Blog, .lectura cubre inset: 0 con la barra al pulgar abajo (K085 + K083). */
+@media (max-width: 47.5rem) {
+  html body.editorial-preview .site-header {
+    gap: .35rem;
+    padding-right: max(.45rem, var(--safe-right));
+    padding-left: max(.75rem, var(--safe-left));
+  }
+  html body.editorial-preview .site-header .brand {
+    gap: .4rem;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  html body.editorial-preview .site-header .brand img {
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+  }
+  html body.editorial-preview .site-header .brand-lines strong {
+    font-size: clamp(.92rem, 4.1vw, 1.125rem);
+    letter-spacing: .01em;
+  }
+  html body.editorial-preview .site-header .blog-open {
+    display: inline-flex;
+    order: 3;
+    margin-left: auto;
+    padding: .25rem .45rem;
+    gap: .3rem;
+    font-size: .8125rem;
+    letter-spacing: .08em;
+  }
+  html body.editorial-preview .site-header .blog-open[hidden] { display: none; }
+  html body.editorial-preview .site-header .menu-toggle {
+    display: inline-flex;
+    order: 4;
+    margin-left: 0;
+    flex: none;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: .5rem;
+    justify-content: center;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  html body.editorial-preview .site-header .menu-toggle .menu-label { display: none; }
+  html body.editorial-preview .site-header .menu-toggle .menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .3rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: transparent;
+  }
+  html body.editorial-preview .site-header .menu-toggle .menu-icon > span {
+    display: block;
+    width: 100%;
+    height: .11rem;
+    background: var(--header-text, #f3ead8);
+    border-radius: .0625rem;
+  }
+  .lectura {
+    box-sizing: border-box;
+    inset: 0;
+    width: 100%;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-left: 0;
+    overflow: hidden;
+  }
+  .lectura[hidden] { display: none; }
+  .lectura-cuerpo {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem 2.25rem;
+  }
+  .lectura-barra {
+    flex: none;
+    max-width: none;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .45rem .85rem max(.45rem, env(safe-area-inset-bottom));
+    border-top: .0625rem solid #dfd3bd;
+    background: rgba(250, 247, 241, .97);
+    backdrop-filter: blur(.5rem);
+  }
+  .lectura-bar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    min-height: 2.75rem;
+    padding: 0 .75rem;
+    border: 0;
+    border-radius: 999rem;
+    background: transparent;
+    color: #14283c;
+    font-family: 'Marcellus', Georgia, serif;
+    font-size: .875rem;
+    letter-spacing: .04em;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .lectura-bar-btn:active { background: rgba(169, 130, 68, .16); }
+  .lectura-bar-share { color: #735626; }
+  .lectura-bar-info {
+    padding: 0 .5rem;
+    font-family: Lora, Georgia, serif;
+    font-size: .8125rem;
+    color: #735626;
+    letter-spacing: .03em;
+  }
+}
+/* fondo atenuado clickeable para cerrar el panel */
+.lectura-velo {
+  position: fixed;
+  inset: var(--header-height) 0 0 0;
+  z-index: 19;
+  background: rgba(20, 40, 60, .18);
+  opacity: 0;
+  transition: opacity .4s ease;
+  cursor: pointer;
+}
+.lectura-velo.abierto { opacity: 1; }
+/* K083: botón Compartir con área táctil >= 2.75rem */
+.lectura-compartir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin: .9rem auto 0;
+  padding: .5rem 1rem;
+  font-size: .9375rem;
+}
+/* bloques ricos: subtítulos, citas, listas, figuras */
+.lectura-cuerpo > h3 { margin: 1.75rem auto .65rem; }
+.lectura blockquote {
+  margin: 1.35rem auto;
+  padding: .3rem 0 .3rem 1.1rem;
+  border-left: .15rem solid #a98244;
+  font-style: italic;
+  color: #14283c;
+}
+.lectura ul { margin: 0 auto 1.15rem; padding-left: 1.35rem; }
+.lectura li { margin-bottom: .45rem; }
+.lectura-fig { margin: 1.4rem auto; }
+.lectura-fig figcaption {
+  margin-top: .4rem;
+  font-size: .875rem;
+  color: #53616b;
+  text-align: center;
+}
+/* fotos del artículo en proporción honesta: nunca estira miniaturas chicas hasta pixelarlas */
+.lectura .lectura-hero,
+.lectura .lectura-fig img {
+  width: auto;
+  max-width: 100%;
+  max-height: 24rem;
+  margin: 0 auto 1.15rem;
+  object-fit: contain;
+  border-radius: .75rem;
+}
+/* 1C · Capítulos con rama: destacada + rieles horizontales por tema + Seguir leyendo */
+@media (min-width: 47.5625rem) {
+  .lectura { width: min(44rem, 92vw); padding: 2rem 2rem 4rem; }
+}
+.lectura-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .9rem;
+}
+.lectura-top h2 { margin: 0; }
+.lectura-destacada {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  width: 100%;
+  padding: .75rem;
+  border: .0625rem solid #dfd3bd;
+  border-radius: .85rem;
+  background: #fffdf8;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.lectura-destacada:hover {
+  border-color: #a98244;
+  box-shadow: 0 .35rem 1rem rgba(20, 40, 60, .08);
+}
+.lectura-dest-media {
+  flex: none;
+  width: clamp(5.25rem, 24vw, 7.25rem);
+  aspect-ratio: 4 / 5;
+  border-radius: .55rem;
+  overflow: hidden;
+  background: #f2ece0;
+}
+.lectura .lectura-dest-media img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+.lectura-dest-copy { min-width: 0; flex: 1; }
+.lectura-dest-copy h3 {
+  margin: .2rem 0 .3rem;
+  font-size: clamp(1.2rem, 3.6vw, 1.55rem);
+  line-height: 1.12;
+}
+.lectura-dest-copy p {
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: #53616b;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lectura-cuerpo h2,
+.lectura-cuerpo h3,
+.lectura-cuerpo p { overflow-wrap: break-word; }
+.lectura-capitulo { margin-top: 1.5rem; min-width: 0; max-width: 100%; }
+.lectura-cap-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  margin: 0 auto .75rem;
+  font: 500 clamp(1.15rem, 3.2vw, 1.4rem) / 1.15 'Cormorant Garamond', Cormorant, serif;
+  color: #5b6a32;
+  letter-spacing: .02em;
+}
+.lectura-rama { width: 2.25rem; height: .75rem; color: #8a7445; flex: none; }
+.lectura-rama-r { transform: scaleX(-1); }
+.lectura-riel {
+  display: flex;
+  gap: .75rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding: .15rem .1rem .45rem;
+}
+.lectura-riel::-webkit-scrollbar { display: none; }
+.lectura-card {
+  flex: 0 0 clamp(10.5rem, 43vw, 12.75rem);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: .0625rem solid #e5dac5;
+  border-radius: .75rem;
+  overflow: hidden;
+  background: #fffdf8;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color .25s ease, transform .25s ease;
+}
+.lectura-card:hover {
+  border-color: #a98244;
+  transform: translateY(-.125rem);
+}
+.lectura-card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f2ece0;
+}
+.lectura .lectura-card-img img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+.lectura .lectura-card-img img[src$=".svg"] {
+  width: auto;
+  height: 100%;
+  max-height: none;
+  padding: .85rem;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.lectura-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  flex: 1;
+  padding: .65rem .75rem .75rem;
+}
+.lectura-card-copy h4 {
+  margin: 0;
+  font: 500 1.05rem / 1.18 'Cormorant Garamond', Cormorant, serif;
+  color: #14283c;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lectura-card-min {
+  margin-top: auto;
+  padding-top: .25rem;
+  font: 500 .75rem / 1.2 Lora, Georgia, serif;
+  letter-spacing: .05em;
+  color: #735626;
+  text-transform: uppercase;
+}
+.lectura-sigue {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: .0625rem solid #dfd3bd;
+  min-width: 0;
+  max-width: 100%;
+}
+.blog-open:focus-visible,
+.lectura-bar-btn:focus-visible,
+.lectura-destacada:focus-visible,
+.lectura-card:focus-visible,
+.lectura-entrada:focus-visible,
+.lectura-compartir:focus-visible {
+  outline: .125rem solid #a98244;
+  outline-offset: .1875rem;
+}
+/* ══ /blog stage 1 ══ */
