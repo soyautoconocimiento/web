@@ -1,6 +1,21 @@
 {
   "redirects": [
     {
+      "source": "/tucontu",
+      "destination": "/?abre=tucontu&utm_source=ig&utm_medium=social#tucontu",
+      "permanent": false
+    },
+    {
+      "source": "/TuconTu",
+      "destination": "/?abre=tucontu&utm_source=ig&utm_medium=social#tucontu",
+      "permanent": false
+    },
+    {
+      "source": "/tucontu/:code",
+      "destination": "/?abre=tucontu&utm_source=:code&utm_medium=social#tucontu",
+      "permanent": false
+    },
+    {
       "source": "/q/:code",
       "destination": "/?utm_source=:code&utm_medium=qr",
       "permanent": false
