@@ -14,6 +14,14 @@ const LIBRO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="c
   '<path d="M12 7.3V20"/>' +
   '<path d="M6.2 9.6C7.4 9.2 8.6 9.3 9.6 9.8M6.2 12.6C7.4 12.2 8.6 12.3 9.6 12.8"/>' +
   '<path d="M14.4 9.8C15.4 9.3 16.6 9.2 17.8 9.6M14.4 12.8C15.4 12.3 16.6 12.2 17.8 12.6"/></svg>';
+// el aviso de entrada nueva: un punto dorado sobre el libro; se enciende con la fecha y se apaga solo a las tres semanas
+const DIAS_NUEVA = 21;
+const LIBRO_NUEVO = LIBRO.replace('<svg ', '<svg style="overflow:visible" ')
+  .replace('</svg>', '<circle cx="22.4" cy="2.4" r="7" fill="#e3b95c" stroke="#14283c" stroke-width="2.6"/></svg>');
+const hayNueva = () => E.some(e => {
+  const dias = (Date.now() - Date.parse(`${e.fecha}T00:00:00-03:00`)) / 864e5;
+  return dias >= 0 && dias < DIAS_NUEVA;
+});
 const RAMA = '<svg class="lectura-rama" viewBox="0 0 42 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">' +
   '<path d="M2 7h36M11 7c-2.5-3.2-6-4.5-8.5-4.5M20 7c-2.5-3.2-6-4.5-8.5-4.5M29 7c-2.5-3.2-6-4.5-8.5-4.5M14 7c-2.5 3.2-6 4.5-8.5 4.5M23 7c-2.5 3.2-6 4.5-8.5 4.5M32 7c-2.5 3.2-6 4.5-8.5 4.5"/></svg>';
 const RAMA_R = RAMA.replace('class="lectura-rama"', 'class="lectura-rama lectura-rama-r"');
@@ -189,8 +197,9 @@ function lee() {
   if (u.href !== location.href) history.replaceState(history.state, '', u);
   lectura.dataset.entrada = l && e ? e.id : '';
   // escritorio: ícono + palabra (K081); móvil: barra inferior al pulgar
-  pluma.innerHTML = l ? `${VOLVER}<span>Volver</span>` : `${LIBRO}<span>Blog</span>`;
-  pluma.setAttribute('aria-label', l ? 'Volver' : 'Blog');
+  const nueva = !l && hayNueva();
+  pluma.innerHTML = l ? `${VOLVER}<span>Volver</span>` : `${nueva ? LIBRO_NUEVO : LIBRO}<span>Blog</span>`;
+  pluma.setAttribute('aria-label', l ? 'Volver' : (nueva ? 'Blog, hay una entrada nueva' : 'Blog'));
   clearTimeout(cierre);
   if (l) {
     lectura.innerHTML = `<div class="lectura-cuerpo">${e ? entrada(e) : lista()}</div>${e ? barraEntrada() : barraLista()}`;
