@@ -91,10 +91,10 @@ const ctaDe = e => {
     const isExt = /^https?:\/\//i.test(dest);
     const attrs = isExt
       ? ' target="_blank" rel="noopener noreferrer"'
-      : (dest === '#colores' ? ' data-tienda' : ` data-cta="${esc(dest)}"`);
+      : (dest === '#tucontu' ? ' data-tienda' : ` data-cta="${esc(dest)}"`);
     return `<a class="text-link" href="${esc(dest)}"${attrs}>${esc(e.cta.texto)}<span aria-hidden="true">→</span></a>`;
   }
-  return '<a class="text-link" href="#colores" data-tienda>Ver TuconTu<span aria-hidden="true">→</span></a>';
+  return '<a class="text-link" href="#tucontu" data-tienda>Ver TuconTu<span aria-hidden="true">→</span></a>';
 };
 
 const agruparCapitulos = entries => {
@@ -315,8 +315,8 @@ lectura.addEventListener('click', e => {
     history.replaceState({ ...history.state, leer: null, directo: false }, '');
     lee();
     destino?.scrollIntoView({ behavior: 'instant', block: 'start' });
-    if (location.hash === '#colores') dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
-    else location.hash = 'colores';
+    if (location.hash === '#tucontu') dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+    else location.hash = 'tucontu';
     const c = document.querySelector('.cda-card[data-id="tucontu"]');
     if (c && !c.classList.contains('titulo')) c.click();
     setTimeout(() => {

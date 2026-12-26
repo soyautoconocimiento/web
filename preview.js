@@ -4,11 +4,11 @@
     // El Bazar vive ahora dentro de Colores del Alma (colores.js)
     { id: 'tucontu', label: 'Colores del Alma' }
   ];
-  // cada sección tiene su propio nombre en la URL; la de Colores del Alma es #colores (su id interno sigue siendo tucontu)
-  const HASH = { tucontu: 'colores' };
-  const hashOf = id => HASH[id] || id;
-  const idDe = h => Object.keys(HASH).find(k => HASH[k] === h) || h;
-  const hallaPor = h => sections.find(s => `#${hashOf(s.id)}` === h) || sections.find(s => `#${s.id}` === h);
+  // cada sección tiene su nombre en la URL: #tucontu es Colores del Alma (TuconTu); #colores, el nombre antiguo, sigue abriéndola
+  const ALIAS = { colores: 'tucontu' };
+  const hashOf = id => id;
+  const idDe = h => ALIAS[h] || h;
+  const hallaPor = h => { const name = String(h).replace(/^#/, ''); return sections.find(s => s.id === (ALIAS[name] || name)); };
   const stage = document.getElementById('main');
   const layeredExperiencePrototype = new URLSearchParams(location.search).get('experiencia') === 'capas';
   const viewportExperience = window.SoyViewportExperience;
@@ -413,7 +413,7 @@
   aboutDialog.addEventListener('click', event => {
     if (event.target === aboutDialog) aboutCloseController.requestClose();
   });
-  const initialSection = sections.find(section => `#${section.id}` === location.hash);
+  const initialSection = hallaPor(location.hash);
   const navigationEntry = performance.getEntriesByType?.('navigation')?.[0];
   const legacyNavigationType = performance.navigation?.type;
   const isRestoringPage = navigationEntry?.type === 'reload' || navigationEntry?.type === 'back_forward' || legacyNavigationType === 1 || legacyNavigationType === 2;
