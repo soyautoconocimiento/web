@@ -2,6 +2,86 @@
   "_instrucciones": "Entradas del blog (modo lectura). Sin entradas, el botón Blog no se muestra. Las 3 muestras de noviembre de 2026 están en git. Cada entrada: id, titulo, tema, minutos, resumen, texto (lista de párrafos), imagen (opcional).",
   "entradas": [
     {
+      "id": "balance-2026",
+      "titulo": "Mi balance de este año",
+      "fecha": "2026-12-26",
+      "tipo": "Reflexión",
+      "tema": "TuconTu",
+      "minutos": 3,
+      "resumen": "Hoy me veo. Veo lo importante y también lo que no es importante en mi vida.",
+      "bloques": [
+        {
+          "tipo": "p",
+          "texto": "Por años, el 31 de diciembre fue un día que aprovechaba, gracias al feriado bancario, para dedicarlo a hacer mi propio resumen y balance del año, en una especie de rito personal."
+        },
+        {
+          "tipo": "p",
+          "texto": "Ahora, desde hace un par de años, tengo prácticamente todo el mes para dedicarme a esta actividad."
+        },
+        {
+          "tipo": "p",
+          "texto": "Me gustan los balances porque implican una revisión. En mi caso, una revisión del año que está terminando. ¿Para qué reviso? Para mirar, reconocer y decidir qué quiero llevarme y qué prefiero dejar atrás para el siguiente viaje…"
+        },
+        {
+          "tipo": "p",
+          "texto": "Después de varios días sumergida en lo que fue este 2026, siento que este año estuvo marcado por un reencuentro con temáticas asociadas a lo femenino, al sagrado femenino."
+        },
+        {
+          "tipo": "p",
+          "texto": "A través de las mujeres con quienes compartimos este año, he podido observar, tanto en ellas como en mí, este movimiento de reconexión con nosotras mismas."
+        },
+        {
+          "tipo": "p",
+          "texto": "En la intimidad de un espacio de una hora, tuve la oportunidad de mirar, en compañía, cómo vamos, pasito a pasito, reajustando aquello que durante años estuvo desplazado de su eje, por herencias y por historias."
+        },
+        {
+          "tipo": "p",
+          "texto": "Estuvimos, y aún estamos —porque apenas estamos en el camino—, desconectadas de nuestra esencia femenina y de su belleza intrínseca."
+        },
+        {
+          "tipo": "p",
+          "texto": "Y no me refiero únicamente a esa belleza que vemos en el exterior, en un cuerpo armonioso y bonito. Bueno, sí, también, pero hablo, sobre todo, de aquella belleza que surge desde adentro, de haber vuelto a conectar con lo más profundo de nuestro ser. Y esto no es algo exclusivo de las mujeres, también tiene que ver con los hombres."
+        },
+        {
+          "tipo": "p",
+          "texto": "Mi balance de este año tiene que ver con lo que voy encontrando adentro, aquí, dentro de mí. Con cómo voy reconociéndolo afuera, cómo voy cuidándolo y, por sobre todo, honrándolo como el espacio más sagrado que me habita."
+        },
+        {
+          "tipo": "p",
+          "texto": "La dulzura y el ir más lento me han permitido reencontrar esa perla que alguna vez dejé olvidada en este viaje por la vida."
+        },
+        {
+          "tipo": "p",
+          "texto": "Hoy me veo. Veo lo importante y también lo que no es importante en mi vida."
+        },
+        {
+          "tipo": "p",
+          "texto": "De este sumergirme en mí durante este año nacieron varios hijos creativos: nuevos cursos, escritura, bordados, tejidos…"
+        },
+        {
+          "tipo": "p",
+          "texto": "Sin embargo, el hijo creativo regalón de este año, por su significado y simbolismo, sin duda es TuconTu."
+        },
+        {
+          "tipo": "p",
+          "texto": "Este accesorio nace de mi incapacidad de mantener las manos quietas y de esa necesidad constante de estar en contacto con lanas."
+        },
+        {
+          "tipo": "p",
+          "texto": "TuconTu nació este año como un accesorio de uso diario para el cabello, pero también como un recordatorio del camino recorrido de regreso a mí."
+        },
+        {
+          "tipo": "p",
+          "texto": "Nace, además, de un deseo genuino que forma parte de mi propósito personal: que es que puedas experimentar y recordar que la relación más importante que tenemos y que necesitamos cultivar es la que construyes TuconTu. La belleza de ser Tú."
+        }
+      ],
+      "cta": {
+        "texto": "Ver TuconTu",
+        "destino": "#tucontu"
+      },
+      "imagen": "assets/blog/balance-2026-1.jpeg"
+    },
+    {
       "id": "reflexion-sobre-la-luna-llena-en-capricornio",
       "titulo": "Reflexión sobre la Luna Llena en Capricornio",
       "fecha": "2026-12-18",
