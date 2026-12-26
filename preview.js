@@ -158,6 +158,7 @@
   });
   prepareAboutReader();
   let currentIndex = 0;
+  let landing = false;
   let scheduleLayoutCheck = () => {};
   const { textInkRect, textRectsOverlap } = window.SoyCollisionGeometry;
   function updateJourney() {
@@ -181,7 +182,7 @@
     journeyName.textContent = pages[index].label;
     previousPage.disabled = index === 0;
     nextPage.disabled = index === pages.length - 1;
-    if (location.hash !== `#${hashOf(pages[index].id)}`) {
+    if (!landing && location.hash !== `#${hashOf(pages[index].id)}`) {
       history.replaceState(null, '', `${location.pathname}${location.search}#${hashOf(pages[index].id)}`);
     }
     if (sectionChanged) scheduleLayoutCheck();
@@ -413,7 +414,9 @@
   aboutDialog.addEventListener('click', event => {
     if (event.target === aboutDialog) aboutCloseController.requestClose();
   });
-  const initialSection = hallaPor(location.hash);
+  // el enlace dice dónde llegar: su #, o ?abre=, que abre una tarjeta de Colores del Alma
+  const initialSection = hallaPor(location.hash) ||
+    (new URLSearchParams(location.search).has('abre') ? hallaPor('#tucontu') : null);
   const navigationEntry = performance.getEntriesByType?.('navigation')?.[0];
   const legacyNavigationType = performance.navigation?.type;
   const isRestoringPage = navigationEntry?.type === 'reload' || navigationEntry?.type === 'back_forward' || legacyNavigationType === 1 || legacyNavigationType === 2;
@@ -427,7 +430,23 @@
       if (Number.isFinite(savedStageScroll) && savedStageScroll >= 0) setStageScrollPositionImmediately(savedStageScroll);
     } catch {}
   } else if (initialSection) {
-    setStageScrollPositionImmediately(sectionTop(initialSection));
+    // Safari puede correr esto antes de tener los estilos, cuando nada mide todavía:
+    // se vuelve a ubicar hasta que la página cargó entera, o hasta que la persona la toca
+    landing = true;
+    const land = () => { if (landing) setStageScrollPositionImmediately(sectionTop(initialSection)); };
+    const watcher = 'ResizeObserver' in window ? new ResizeObserver(land) : null;
+    const touches = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+    const settle = () => {
+      if (!landing) return;
+      landing = false;
+      watcher?.disconnect();
+      touches.forEach(type => window.removeEventListener(type, settle, true));
+      updateJourney();
+    };
+    touches.forEach(type => window.addEventListener(type, settle, { capture: true, passive: true }));
+    [stage, ...sections].forEach(element => watcher?.observe(element));
+    window.addEventListener('load', () => requestAnimationFrame(() => { land(); settle(); }), { once: true });
+    land();
   }
   function followLocationHash() {
     const index = sections.indexOf(hallaPor(location.hash));
